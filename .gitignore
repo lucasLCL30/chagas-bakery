@@ -1,0 +1,5 @@
+# fica só no computador, não vai para o site
+*.md
+ferramentas/
+supabase/
+catalogo-modelo.csv

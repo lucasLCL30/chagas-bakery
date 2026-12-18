@@ -1,0 +1,67 @@
+/* Painel da loja: reaproveita as cores e os componentes do site */
+.painel-rotulo { font-weight: 800; padding: 6px 12px; border-radius: 10px; background: var(--chocolate); color: var(--glace); font-size: .9rem; }
+.painel .topo .envoltorio { gap: 16px; }
+.painel-corpo { padding-top: 32px; padding-bottom: 64px; display: grid; gap: 20px; }
+.painel h1 { font-size: clamp(2rem, 5vw, 2.8rem); margin-bottom: 12px; }
+.painel-aviso, .painel-login { max-width: 32rem; }
+.painel-aviso p { color: var(--chocolate-suave); }
+.painel-cabeca { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 14px; }
+.painel-ferramentas { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; }
+.busca { min-width: min(320px, 100%); }
+.painel-dica { margin: 14px 0; color: var(--chocolate-suave); font-size: .95rem; }
+.pedidos-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.pedido-card { display: grid; gap: 10px; padding: 18px; border-radius: 18px; background: var(--leite); box-shadow: 0 1px 0 rgba(59, 30, 19, .08); }
+.pedido-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.pedido-codigo { font-family: var(--titulo); font-size: 1.5rem; line-height: 1; }
+.pedido-quando { font-size: .9rem; color: var(--chocolate-suave); }
+.pedido-cliente { font-weight: 800; }
+.pedido-cliente small { display: block; font-weight: 500; color: var(--chocolate-suave); }
+.pedido-resumo { margin: 0; white-space: pre-wrap; font: inherit; font-size: .95rem; }
+.pedido-rodape { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.pedido-total { font-family: var(--titulo); font-size: 1.4rem; }
+.pedido-entrega { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.pedido-acoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.etiqueta { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .8rem; font-weight: 800; background: rgba(59, 30, 19, .08); }
+.etiqueta.brinde { background: var(--adesivo); color: #fff; }
+.vazio { padding: 28px; border-radius: 18px; background: var(--leite); color: var(--chocolate-suave); font-weight: 600; }
+code { font-size: .92em; padding: 1px 6px; border-radius: 6px; background: rgba(59, 30, 19, .08); }
+
+/* modo férias */
+.painel-ferias { margin: 0 0 20px; padding: 14px 18px; border-radius: 16px; background: var(--leite); box-shadow: inset 0 0 0 2px var(--grade); }
+.painel-ferias.ligado { box-shadow: inset 0 0 0 3px var(--adesivo); }
+.painel-ferias summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; }
+.painel-ferias.ligado summary span { color: var(--adesivo-escuro); }
+.painel-ferias form { margin-top: 14px; }
+.painel-ferias textarea { width: 100%; font: inherit; }
+
+/* partes do painel */
+.painel-menu { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.painel-menu button { min-height: 44px; padding: .5em 1.1em; border: 0; border-radius: 12px; background: var(--leite); color: var(--chocolate); font: inherit; font-weight: 800; cursor: pointer; }
+.painel-menu button[aria-selected="true"] { background: var(--chocolate); color: var(--leite); }
+.painel-menu button:focus-visible { outline: 3px solid var(--adesivo); outline-offset: 2px; }
+.ferias-agora { font-weight: 800; }
+.ligado .ferias-agora span { color: var(--adesivo-escuro); }
+
+/* cardápio e estoque */
+.painel-caixa { margin-bottom: 18px; padding: 14px 18px; border-radius: 16px; background: var(--leite); }
+.painel-caixa summary { cursor: pointer; font-weight: 800; }
+.painel-caixa form { margin-top: 14px; }
+.sabores-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sabor-linha { display: grid; grid-template-columns: minmax(0, 2fr) 6.5rem 7.5rem 11rem auto auto; align-items: end; gap: 12px; padding: 14px 18px; border-radius: 16px; background: var(--leite); }
+.sabor-linha.fora { opacity: .65; }
+.sabor-linha.mexido { box-shadow: inset 0 0 0 2px var(--adesivo); opacity: 1; }
+.sabor-linha .campo { font-size: .85rem; }
+.sabor-linha .campo input, .sabor-linha select { width: 100%; min-width: 0; font-size: 1rem; }
+.sabor-linha select { min-height: 48px; padding: 0 10px; border: 2px solid rgba(59, 30, 19, .25); border-radius: 12px; background: #fff; color: var(--chocolate); font-family: inherit; }
+.sabor-linha .aceite { padding-bottom: 13px; }
+@media (max-width: 900px) {
+  .sabor-linha { grid-template-columns: 1fr 1fr; }
+  .sabor-linha .nome { grid-column: 1 / -1; }
+  .sabor-linha .aceite { padding-bottom: 0; align-self: center; }
+}
+
+/* celular: as abas cabem na tela em vez de alargar a página */
+@media (max-width: 520px) {
+  .painel .fid-abas { display: flex; width: 100%; }
+  .painel .fid-abas button { flex: 1 1 auto; min-width: 0; padding-left: 8px; padding-right: 8px; font-size: .92rem; }
+}

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Chagas Bakery | Cookies recheados em Guarujá</title>
+<meta name="description" content="Cookies grossos e recheados, feitos em família em Guarujá desde 2017. Escolha os sabores, monte sua caixa e peça pelo WhatsApp.">
+<meta name="theme-color" content="#FBE6EB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="img/logo-mini.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="pular" href="#sabores">Pular para os sabores</a>
+<div class="faixa-sazonal" hidden><p><span data-banner-texto></span> <a class="faixa-link" data-banner-link href="#encomendas"></a></p></div>
+
+<header class="topo">
+  <div class="envoltorio">
+    <a class="marca" href="#inicio" aria-label="Chagas Bakery, voltar ao início">
+      <img class="marca-selo" src="img/logo-mini.png" alt="" width="46" height="46">
+      <span class="marca-nome">Chagas Bakery</span>
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#sabores">Sabores</a>
+      <a href="#caixa">Monte sua caixa</a>
+      <a href="#encomendas">Encomendas</a>
+      <a href="#fidelidade">Fidelidade</a>
+      <a href="#como-pedir">Como pedir</a>
+    </nav>
+    <a class="btn-insta" href="https://www.instagram.com/chagasbakery/" target="_blank" rel="noopener" aria-label="Instagram da Chagas Bakery">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+      <span class="btn-insta-texto">@chagasbakery</span>
+    </a>
+    <button class="btn-sacola" type="button" aria-controls="sacola" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span class="btn-sacola-texto">Sacola</span>
+      <span class="contador" aria-label="cookies na sacola">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero envoltorio" aria-labelledby="hero-titulo">
+    <div class="hero-texto">
+      <h1 id="hero-titulo">Cookies recheados por inteiro, feitos em família desde 2017</h1>
+      <p class="hero-local">Em Guarujá, SP. Entrega ou retirada.</p>
+      <p class="hero-sub">Escolha os sabores, monte uma caixa e mande o pedido pelo WhatsApp.</p>
+      <div class="hero-acoes">
+        <a class="btn btn-principal" href="#caixa">Montar minha caixa</a>
+        <a class="btn btn-secundario" href="#sabores">Ver os sabores</a>
+      </div>
+    </div>
+
+    <div class="palco">
+      <div class="palco-area">
+        <canvas id="toalhinha" aria-hidden="true"></canvas>
+        <canvas id="cookie-aberto" role="img" aria-label="Cookie Coffee Caramel partido ao meio, mostrando o recheio"></canvas>
+        <img class="foto-partido" alt="" hidden>
+        <p class="dica" aria-hidden="true">Arraste o cookie para abrir</p>
+      </div>
+      <div class="produto">
+        <div class="seletor" role="radiogroup" aria-label="Escolha o sabor para ver por dentro"></div>
+        <div class="produto-info">
+          <div class="produto-titulo">
+            <h2 id="hero-sabor">Coffee Caramel</h2>
+            <span class="preco" id="hero-preco"></span>
+          </div>
+          <p id="hero-desc"></p>
+          <div class="produto-compra">
+            <span class="compra" data-zona="hero"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sabores" class="secao sabores" aria-labelledby="sabores-titulo">
+    <div class="envoltorio">
+      <div class="secao-cabeca">
+        <h2 id="sabores-titulo">Sabores</h2>
+        <p>São <span data-total-sabores>24</span> opções, dos recheados aos clássicos. Peça avulso ou junte vários numa caixa.</p>
+      </div>
+      <h3 class="grade-titulo">Os mais pedidos</h3>
+      <ul class="grade grade-destaque"></ul>
+      <h3 class="grade-titulo">Todos os sabores</h3>
+      <ul class="grade grade-todos"></ul>
+    </div>
+  </section>
+
+  <section id="caixa" class="secao caixa-secao" aria-labelledby="caixa-titulo">
+    <div class="envoltorio">
+      <div class="secao-cabeca">
+        <h2 id="caixa-titulo">Monte sua caixa</h2>
+        <p>Misture os sabores numa caixa com 4, 6 ou 12 cookies. Quanto maior a caixa, maior o desconto. Boa para presentear.</p>
+      </div>
+      <div class="caixa-layout">
+        <div class="caixa-montagem">
+          <div class="prova">
+            <p class="prova-titulo">Primeira vez aqui? Comece pela Caixa Prova</p>
+            <p class="prova-texto">4 cookies clássicos: 2 NYC e 2 Americano, por <strong data-prova-preco></strong>.</p>
+            <button class="btn btn-principal" type="button" data-caixa-prova>Montar a Caixa Prova</button>
+          </div>
+          <fieldset class="tamanhos">
+            <legend class="vh">Tamanho da caixa</legend>
+            <label class="tamanho"><input type="radio" name="tam" value="4"><span>4 cookies<small>5% de desconto</small></span></label>
+            <label class="tamanho"><input type="radio" name="tam" value="6" checked><span>6 cookies<small>10% de desconto</small></span></label>
+            <label class="tamanho"><input type="radio" name="tam" value="12"><span>12 cookies<small>15% de desconto</small></span></label>
+          </fieldset>
+          <div class="caixa-box">
+            <div class="vagas" data-tam="6"></div>
+            <div class="tampa" aria-hidden="true"><span class="selo-tampa">Chagas Bakery</span></div>
+          </div>
+        </div>
+        <div class="caixa-escolha">
+          <p class="escolha-titulo" id="escolha-titulo">Toque num sabor para colocar na caixa. Para tirar, toque no cookie dentro dela.</p>
+          <ul class="escolha" aria-labelledby="escolha-titulo"></ul>
+          <div class="caixa-resumo">
+            <p class="caixa-status" aria-live="polite">Escolha 6 cookies</p>
+            <p class="caixa-valor"><span class="caixa-preco">R$ 0,00</span> <span class="caixa-economia"></span></p>
+            <div class="caixa-acoes">
+              <button class="btn btn-principal" type="button" data-fechar-caixa disabled>Colocar caixa na sacola</button>
+              <button class="btn btn-secundario" type="button" data-completar>Completar para mim</button>
+              <button class="link" type="button" data-esvaziar-caixa disabled>Esvaziar a caixa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="encomendas" class="secao encomendas" aria-labelledby="enc-titulo">
+    <div class="envoltorio">
+      <div class="secao-cabeca">
+        <h2 id="enc-titulo">Encomendas e datas especiais</h2>
+        <p>Para festas, presentes e datas especiais, com produtos que não estão no cardápio do dia a dia. Peça o orçamento pelo WhatsApp.</p>
+      </div>
+      <ul class="enc-lista"></ul>
+    </div>
+  </section>
+
+  <section id="fidelidade" class="secao fidelidade" aria-labelledby="fid-titulo">
+    <div class="envoltorio fid-grade">
+      <div class="fid-mascote" aria-hidden="true">
+        <!-- pote de vidro: o fundo, os cookies dentro e a frente com brilho, etiqueta e tampa -->
+        <svg class="pote-fundo" viewBox="0 0 200 230">
+          <rect x="24" y="52" width="152" height="168" rx="34" fill="#FFFFFF" fill-opacity=".55"/>
+          <rect x="62" y="40" width="76" height="20" rx="6" fill="#FFFFFF" fill-opacity=".55"/>
+        </svg>
+        <div class="pote-dentro"></div>
+        <svg class="pote-frente" viewBox="0 0 200 230">
+          <rect x="24" y="52" width="152" height="168" rx="34" fill="none" stroke="#3B1E13" stroke-opacity=".22" stroke-width="3"/>
+          <rect x="62" y="40" width="76" height="20" rx="6" fill="none" stroke="#3B1E13" stroke-opacity=".22" stroke-width="3"/>
+          <path d="M42 88 Q38 140 46 192" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="7" stroke-linecap="round"/>
+          <path d="M56 76 Q52 84 52 92" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="5" stroke-linecap="round"/>
+          <g class="pote-tampa">
+            <rect x="52" y="20" width="96" height="26" rx="9" fill="#D3236B"/>
+            <rect x="52" y="20" width="96" height="9" rx="4.5" fill="#FFFFFF" fill-opacity=".2"/>
+            <rect x="84" y="10" width="32" height="13" rx="6.5" fill="#A3144F"/>
+            <text class="pote-conta" x="100" y="39" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="800" font-size="12" fill="#FFFFFF">0 de 9</text>
+          </g>
+        </svg>
+      </div>
+      <div class="fid-texto">
+        <h2 id="fid-titulo">Cartão fidelidade</h2>
+        <p class="fid-regra">Cada pedido coloca um cookie no seu pote. Depois de 9 pedidos, no 10º você ganha um cookie de graça.</p>
+
+        <div class="fid-fora">
+          <div class="fid-abas" role="tablist" aria-label="Cadastro ou entrada">
+            <button type="button" role="tab" aria-selected="true" aria-controls="form-cadastro" data-aba="cadastro">Criar cadastro</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="form-entrar" data-aba="entrar">Já tenho cadastro</button>
+          </div>
+          <form id="form-cadastro" class="fid-form" novalidate>
+            <div class="fid-linha">
+              <label class="campo">Nome<input name="nome" autocomplete="given-name" required></label>
+              <label class="campo">Sobrenome<input name="sobrenome" autocomplete="family-name" required></label>
+            </div>
+            <label class="campo">E-mail<input name="email" type="email" autocomplete="email" required></label>
+            <label class="campo">Senha<input name="senha" type="password" autocomplete="new-password" minlength="6" required><small class="nota">Pelo menos 6 caracteres</small></label>
+            <label class="aceite"><input type="checkbox" name="aceite" required> <span>Li e aceito a <a href="privacidade.html" target="_blank" rel="noopener">política de privacidade</a>.</span></label>
+            <p class="erro" role="alert" hidden></p>
+            <p class="ok" role="status" hidden></p>
+            <button class="btn btn-principal" type="submit">Criar meu cartão</button>
+          </form>
+          <form id="form-entrar" class="fid-form" novalidate hidden>
+            <label class="campo">E-mail<input name="email" type="email" autocomplete="email" required></label>
+            <label class="campo">Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+            <p class="erro" role="alert" hidden></p>
+            <button class="btn btn-principal" type="submit">Entrar</button>
+          </form>
+          <p class="nota fid-aviso">Modo demonstração: por enquanto o cadastro fica guardado só neste aparelho.</p>
+        </div>
+
+        <div class="fid-dentro" hidden>
+          <p class="fid-ola">Olá, <span data-fid-nome></span>!</p>
+          <p class="fid-status" aria-live="polite"></p>
+          <ol class="selos" aria-label="Pedidos do cartão"></ol>
+          <div class="fid-acoes">
+            <button class="link" type="button" data-fid-demo>Simular um pedido (demonstração)</button>
+            <button class="link" type="button" data-fid-sair>Sair</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-pedir" class="secao como-pedir" aria-labelledby="pedir-titulo">
+    <div class="envoltorio">
+      <div class="secao-cabeca">
+        <h2 id="pedir-titulo">Como pedir</h2>
+      </div>
+      <ol class="passos">
+        <li><h3>Escolha os cookies</h3><p>Avulsos ou numa caixa com 4, 6 ou 12. Tudo vai para a sua sacola.</p></li>
+        <li><h3>Mande pelo WhatsApp</h3><p>O site escreve a mensagem com o pedido inteiro. Você só toca em enviar.</p></li>
+        <li><h3>Receba ou retire</h3><p>Pelo WhatsApp a gente confirma o horário, a entrega e o pagamento.</p></li>
+      </ol>
+      <div class="canais">
+        <p class="canais-whats">Pedindo direto pelo WhatsApp você paga mais barato.</p>
+        <p class="canais-apps" data-ifood>Também estamos no iFood e na 99Food.</p>
+      </div>
+      <div class="info-pratica">
+        <h3>Antes de pedir</h3>
+        <dl class="info-lista" data-info></dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao comentarios" aria-labelledby="falas-titulo">
+    <div class="envoltorio">
+      <div class="secao-cabeca">
+        <h2 id="falas-titulo">Comentários no nosso Instagram</h2>
+      </div>
+      <ul class="falas">
+        <li><figure><blockquote>Melhor cookie que já comi na vida</blockquote><figcaption>Dezembro de 2025</figcaption></figure></li>
+        <li><figure><blockquote>Gostinho de infância, os melhores que já comi</blockquote><figcaption>Dezembro de 2025</figcaption></figure></li>
+        <li><figure><blockquote>Um mais delícia que o outro. Cada vez que faço pedido peço sabores diferentes e nunca me arrependo</blockquote><figcaption>2024</figcaption></figure></li>
+        <li><figure><blockquote>Esse red velvet tá a maisssss</blockquote><figcaption>Dezembro de 2025</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="secao familia" aria-labelledby="familia-titulo">
+    <div class="envoltorio familia-grade">
+      <img class="familia-selo" src="img/logo.png" alt="Logo da Chagas Bakery" width="320" height="320">
+      <div class="familia-texto">
+        <h2 id="familia-titulo">Feito em família, em Guarujá</h2>
+        <p>A Chagas Bakery assa cookies desde 2017. Os sabores mudam com as datas: tem edição de Páscoa, de Natal e novidade ao longo do ano. Veja mais sobre pelo nosso Instagram.</p>
+        <a class="btn btn-secundario" href="https://www.instagram.com/chagasbakery/" target="_blank" rel="noopener">Seguir @chagasbakery</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="envoltorio rodape-grade">
+    <div>
+      <p class="rodape-marca">Chagas Bakery</p>
+      <p>Cookies recheados em Guarujá, SP, desde 2017.</p>
+    </div>
+    <ul class="rodape-links">
+      <li><a href="https://wa.me/5513981875352" target="_blank" rel="noopener">WhatsApp (13) 98187-5352</a></li>
+      <li><a class="rodape-insta" href="https://www.instagram.com/chagasbakery/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Instagram @chagasbakery</a></li>
+    </ul>
+    <p class="rodape-nota"><a href="privacidade.html">Política de privacidade</a></p>
+  </div>
+</footer>
+
+<button class="barra" type="button" aria-controls="sacola" hidden>
+  <span class="barra-qtd">0 cookies</span>
+  <span class="barra-acao"><span class="barra-total">R$ 0,00</span> Ver sacola</span>
+</button>
+
+<dialog class="sacola" id="sacola" aria-labelledby="sacola-titulo">
+  <div class="sacola-topo">
+    <h2 id="sacola-titulo">Sua sacola</h2>
+    <button class="fechar" type="button" aria-label="Fechar a sacola">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sacola-corpo">
+    <div class="sacola-vazia" hidden>
+      <p class="sacola-vazia-titulo">Sua sacola está vazia</p>
+      <p>Escolha um sabor ou monte uma caixa para começar.</p>
+      <a class="btn btn-principal" href="#sabores" data-fechar-sacola>Ver os sabores</a>
+    </div>
+    <ul class="itens" data-zona="itens"></ul>
+    <details class="info-sacola">
+      <summary>Entrega, horários e pagamento</summary>
+      <dl class="info-lista" data-info></dl>
+    </details>
+    <form class="pedido" id="form-pedido" novalidate>
+      <fieldset class="opcoes">
+        <legend>Como você quer receber?</legend>
+        <label class="opcao"><input type="radio" name="receber" value="entrega" checked><span>Entrega</span></label>
+        <label class="opcao"><input type="radio" name="receber" value="retirada"><span>Retirada</span></label>
+      </fieldset>
+      <div class="campos-entrega">
+        <label class="campo">Endereço<input name="endereco" autocomplete="street-address" placeholder="Rua e número"></label>
+        <label class="campo">Bairro<input name="bairro" autocomplete="address-level3"></label>
+        <p class="nota">A taxa de entrega é combinada pelo WhatsApp.</p>
+      </div>
+      <p class="nota campos-retirada" hidden>O horário e o local de retirada são combinados pelo WhatsApp.</p>
+      <label class="campo">Seu nome<input name="nome" autocomplete="name" required></label>
+      <label class="campo">Para quando?<input name="quando" placeholder="Ex.: hoje às 18h"></label>
+      <fieldset class="opcoes">
+        <legend>Pagamento</legend>
+        <label class="opcao"><input type="radio" name="pagamento" value="Pix" checked><span>Pix</span></label>
+        <label class="opcao"><input type="radio" name="pagamento" value="Cartão"><span>Cartão por link</span></label>
+        <label class="opcao"><input type="radio" name="pagamento" value="Na entrega"><span data-pag-entrega>Pagar na entrega</span></label>
+      </fieldset>
+      <div class="campos-na-entrega" hidden>
+        <fieldset class="opcoes">
+          <legend data-como-pagar>Como vai pagar na entrega?</legend>
+          <label class="opcao"><input type="radio" name="naEntrega" value="maquininha"><span>Cartão na maquininha</span></label>
+          <label class="opcao"><input type="radio" name="naEntrega" value="dinheiro"><span>Dinheiro</span></label>
+        </fieldset>
+        <label class="campo campo-troco" hidden>Troco para quanto? (se precisar)<input name="troco" inputmode="decimal" placeholder="Ex.: 50"></label>
+      </div>
+      <label class="campo">Observações<textarea name="obs" rows="2" placeholder="Ex.: é presente, quero um bilhete"></textarea></label>
+      <p class="erro" role="alert" hidden></p>
+    </form>
+  </div>
+  <div class="sacola-rodape">
+    <p class="total"><span>Total dos cookies</span><strong>R$ 0,00</strong></p>
+    <button class="btn btn-principal btn-whats" type="submit" form="form-pedido">Enviar pedido pelo WhatsApp</button>
+    <p class="enviado" hidden>O WhatsApp abriu com o seu pedido. É só tocar em enviar. <button class="link" type="button" data-esvaziar-sacola>Esvaziar a sacola</button></p>
+    <div class="pagar" hidden></div>
+  </div>
+</dialog>
+
+<div class="aviso" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/loja.js"></script>
+<script src="js/ferias.js"></script>
+<script src="js/fidelidade.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="js/pix.js"></script>
+<script src="js/cookie-art.js"></script>
+<!-- o catálogo lê a planilha (se houver) e depois carrega o js/app.js -->
+<script src="js/catalogo.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel da loja | Chagas Bakery</title>
+<meta name="theme-color" content="#FBE6EB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/painel.css">
+</head>
+<body class="painel">
+<header class="topo">
+  <div class="envoltorio">
+    <a class="marca" href="index.html"><span class="marca-nome">Chagas Bakery</span></a>
+    <span class="painel-rotulo">Painel da loja</span>
+    <button class="link" type="button" data-sair hidden>Sair</button>
+  </div>
+</header>
+
+<main class="envoltorio painel-corpo">
+  <section class="painel-aviso" data-tela="sem-config" hidden>
+    <h1>O painel ainda não está ligado</h1>
+    <p>Ele começa a funcionar depois de criar o projeto no Supabase e preencher o arquivo <code>js/config.js</code>. O passo a passo está no arquivo <code>FIDELIDADE-PASSO-A-PASSO.md</code>.</p>
+  </section>
+
+  <section class="painel-login" data-tela="login" hidden>
+    <h1>Entrar no painel</h1>
+    <form id="form-login" class="fid-form" novalidate>
+      <label class="campo">E-mail da loja<input name="email" type="email" autocomplete="email" required></label>
+      <label class="campo">Senha<input name="senha" type="password" autocomplete="current-password" required></label>
+      <p class="erro" role="alert" hidden></p>
+      <button class="btn btn-principal" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <section data-tela="pedidos" hidden>
+    <div class="painel-menu" role="tablist" aria-label="Partes do painel">
+      <button type="button" role="tab" aria-selected="true" data-parte="pedidos">Pedidos</button>
+      <button type="button" role="tab" aria-selected="false" data-parte="cardapio">Cardápio e estoque</button>
+      <button type="button" role="tab" aria-selected="false" data-parte="ferias">Férias</button>
+    </div>
+    <div data-mostra="pedidos">
+    <div class="painel-cabeca">
+      <h1>Pedidos</h1>
+      <div class="painel-ferramentas">
+        <label class="campo busca">Buscar código ou cliente<input type="search" data-busca placeholder="Ex.: 4F2K9 ou Maria"></label>
+        <button class="btn btn-secundario" type="button" data-atualizar>Atualizar</button>
+      </div>
+    </div>
+        <div class="fid-abas" role="tablist" aria-label="Situação dos pedidos">
+      <button type="button" role="tab" aria-selected="true" data-status="aguardando">Aguardando <span data-conta-aguardando></span></button>
+      <button type="button" role="tab" aria-selected="false" data-status="confirmado">Confirmados</button>
+      <button type="button" role="tab" aria-selected="false" data-status="cancelado">Cancelados</button>
+    </div>
+    <p class="painel-dica" data-dica>Confirme quando o cliente fechar o pedido: aí os cookies saem do estoque e o carimbo entra no cartão. Se ele desistir depois, cancele em "Confirmados" e os cookies voltam.</p>
+    <ul class="pedidos-lista" aria-live="polite"></ul>
+    </div>
+
+    <div data-mostra="cardapio" hidden>
+      <h1>Cardápio e estoque</h1>
+      <p class="painel-dica">O que você salvar aqui aparece no site na próxima vez que alguém abrir a página. Quantidade vazia significa "sem controle de estoque". Com 0, o site mostra "Esgotado".</p>
+      <details class="painel-caixa">
+        <summary>Adicionar sabor novo</summary>
+        <form id="form-sabor" class="fid-form" novalidate>
+          <label class="campo">Nome<input name="nome" maxlength="60" required></label>
+          <label class="campo">Preço (R$)<input name="preco" inputmode="decimal" placeholder="Ex.: 18,00" required></label>
+          <label class="campo">Descrição<textarea name="descricao" rows="2" maxlength="300"></textarea></label>
+          <label class="campo">Quantidade (opcional)<input name="quantidade" type="number" min="0" inputmode="numeric"></label>
+          <label class="aceite"><input type="checkbox" name="especial"> <span>Mostrar o selo "Edição especial"</span></label>
+          <p class="erro" role="alert" hidden></p>
+          <button class="btn btn-principal" type="submit">Adicionar ao cardápio</button>
+        </form>
+      </details>
+      <ul class="sabores-lista"></ul>
+    </div>
+
+    <div data-mostra="ferias" hidden>
+      <h1>Férias</h1>
+      <div class="painel-ferias" data-ferias>
+        <p class="ferias-agora">Agora: <span data-ferias-resumo>carregando…</span></p>
+      <form id="form-ferias" class="fid-form" novalidate>
+        <label class="aceite"><input type="checkbox" name="ligado"> Colocar o site em modo férias</label>
+        <label class="campo">Dia da volta (o site reabre sozinho nesse dia)<input type="date" name="volta"></label>
+        <label class="campo">Recado para os clientes (opcional)<textarea name="mensagem" rows="3" maxlength="300" placeholder="Ex.: Fomos visitar a família. Na volta tem sabor novo!"></textarea></label>
+        <p class="erro" role="alert" hidden></p>
+        <button class="btn btn-principal" type="submit">Salvar</button>
+      </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="aviso" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/painel.js"></script>
+</body>
+</html>
