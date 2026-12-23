@@ -78,6 +78,7 @@
     leitinho:  { dough: '#D6A866', inner: '#F2D8A6', pools: { color: '#4E2B1A', n: 2 }, dust: 320, topper: 'trufa', filling: ['#F8EFDC', '#5A3320'] },
     maracuja:  { dough: '#3A241B', inner: '#68473A', chips: [{ kind: 'dark', n: 6 }], pools: { color: '#F0C62C', n: 4, small: true, seeds: true }, filling: ['#F2D23A'], seeds: true },
     barrinha:  { dough: '#C3884A', inner: '#E8C18B', chips: [{ kind: 'dark', n: 7 }, { kind: 'milk', n: 3 }], topper: 'barra', filling: ['#F3E9D4'] },
+    redvelvetfrutas: { dough: '#A11F2B', inner: '#CF5A57', chips: [{ kind: 'white', n: 7 }], pools: { color: '#7E1230', n: 3 }, filling: ['#F7EFE3', '#8E1B3A'] },
     classico:  { dough: '#C88A45', inner: '#EBC791', chips: [{ kind: 'dark', n: 10 }, { kind: 'milk', n: 3 }], filling: ['#7A4423'] },
     // sabores do catálogo da loja
     bichodepe:        { dough: '#E7A1B0', inner: '#F6CBD4', chips: [{ kind: 'dark', n: 8 }], dust: 120, filling: ['#F4AFC1'] },

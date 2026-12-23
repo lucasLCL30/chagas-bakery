@@ -41,6 +41,14 @@
     { id: 'smore', nome: 'S’more', preco: 15, desc: 'Massa amanteigada com gotas de chocolate, recheada de marshmallow.' },
     { id: 'nyc', nome: 'NYC (New York City)', preco: 11, destaque: true, desc: 'Massa amanteigada com baunilha, muita noz-pecã e gotas de chocolate.' },
     { id: 'americano', nome: 'Americano', preco: 10, desc: 'Massa de baunilha amanteigada com muito chocolate.' },
+    { id: 'redvelvetfrutas', nome: 'Red Velvet com Frutas Vermelhas', preco: 16, desc: 'Massa vermelha amanteigada com baunilha, recheio cremoso de 4 leites com cream cheese e frutas vermelhas.' },
+    { id: 'darkoreo', nome: 'Dark Oreo', preco: 16, desc: 'Massa de cacau black com gotas de chocolate branco, recheio cremoso de chocolate branco com pedaços de Oreo e mini Oreo por cima.' },
+    { id: 'maracolate', nome: 'Maracolate', preco: 17, desc: 'Massa amanteigada de chocolate com gotas de chocolate e recheio de ganache de maracujá.' },
+    { id: 'prestigio', nome: 'Prestígio', preco: 16, desc: 'Massa de chocolate com recheio cremoso de coco e coco ralado por cima.' },
+    { id: 'ourobranco', nome: 'Ouro Branco', preco: 16.5, desc: 'Massa amanteigada com recheio cremoso e o bombom Ouro Branco por cima.' },
+    { id: 'pistache', nome: 'Pistache', preco: 20, desc: 'Massa de pistache com recheio cremoso.' },
+    { id: 'limao', nome: 'Limão', preco: 16, desc: 'Massa amanteigada com recheio cremoso de limão.' },
+    { id: 'milhocomcoco', nome: 'Milho com Coco', preco: 16, desc: 'Massa de milho com coco.' },
     { id: 'sorvete', nome: 'Cookie + Sorvete', preco: 20.9, caixa: false, desc: 'Seu cookie favorito com uma bola de sorvete de creme ou chocolate.' }
   ];
   // Se existir a planilha do catálogo (js/catalogo.js), ela manda: só aparece o que está nela,
@@ -968,7 +976,7 @@
       const foto = e.foto;
       if (foto) SABOR_DA_FOTO[foto] = e.desenho || 'classico';
       const img = foto || CookieArt.render(e.desenho || 'classico', 440, { ratio: 0.42 }).canvas.toDataURL('image/png');
-      const preco = e.precoAPartir ? `A partir de ${brl(Number(e.precoAPartir))}` : 'Valor sob consulta';
+      const preco = e.preco ? esc(e.preco) : e.precoAPartir ? `A partir de ${brl(Number(e.precoAPartir))}` : 'Valor sob consulta';
       const msg = `Olá! Quero fazer uma encomenda de ${e.nome.toLowerCase()} para o dia ___.`;
       return `<li class="enc${foto ? ' com-foto' : ''}">
         <img src="${img}" alt="${foto ? esc(e.nome) : ''}" width="440" height="440" loading="lazy">
@@ -998,6 +1006,7 @@
     const i = L.info || {}, combinar = 'Combinamos pelo WhatsApp';
     const linhas = [
       ['Bairros atendidos', i.bairros], ['Taxa de entrega', i.taxa], ['Dias e horários', i.horarios],
+      ...(i.pedidoMinimo ? [['Pedido mínimo', i.pedidoMinimo]] : []),
       ['Pagamento', i.pagamento], ['Retirada', i.retirada]
     ];
     const html = linhas.map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v || combinar)}</dd></div>`).join('');
