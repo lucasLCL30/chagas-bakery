@@ -121,7 +121,7 @@ button, input, textarea { font: inherit; color: inherit; }
 #cookie-aberto { cursor: grab; touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
 #cookie-aberto.arrastando { cursor: grabbing; }
 .dica {
-  position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%);
+  position: absolute; left: 50%; bottom: 2%; transform: translateX(-50%);
   padding: 6px 12px; border-radius: 10px; background: var(--chocolate); color: var(--glace);
   font-size: .85rem; font-weight: 700; white-space: nowrap; pointer-events: none;
   transition: opacity .4s ease;
@@ -422,7 +422,7 @@ dialog.sacola::backdrop { background: rgba(59, 30, 19, .45); }
   opacity: 0; transform: translate(-50%, -12px); pointer-events: none; transition: opacity .25s ease, transform .25s ease;
 }
 .aviso.visivel { opacity: 1; transform: translate(-50%, 0); }
-.voando { position: fixed; z-index: 80; pointer-events: none; }
+.voando { position: fixed; z-index: 80; pointer-events: none; border-radius: 50%; object-fit: cover; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -474,9 +474,10 @@ html.em-ferias .btn-whats { opacity: .5; }
 .hero h1 { font-size: clamp(2.5rem, 6vw, 4.4rem); line-height: .95; max-width: 13ch; text-wrap: balance; }
 .hero-local { font-size: 1.05rem; font-weight: 800; color: var(--adesivo-escuro); margin-top: -6px; }
 
-/* foto real do cookie partido, no lugar do desenho */
-.foto-partido { position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: cover; border-radius: 50%; box-shadow: 0 18px 40px rgba(59, 30, 19, .25); }
-.palco-area.com-foto canvas, .palco-area.com-foto .dica { visibility: hidden; }
+/* cookie de verdade no topo: a foto fica embaixo e a abertura entra por cima dela */
+.foto-partido { position: absolute; inset: 8.5%; width: 83%; height: 83%; object-fit: cover; border-radius: 50%; box-shadow: 0 6px 16px rgba(59, 30, 19, .22); }
+.palco-area:not(.pronta) .dica { visibility: hidden; }
+.palco-area:not(.pronta) #cookie-aberto { cursor: default; }
 
 /* ---------- banner da estação ---------- */
 .faixa-sazonal { background: var(--adesivo); color: #fff; text-align: center; padding: .65em 1em; font-weight: 700; }

@@ -5,9 +5,7 @@ window.CHAGAS_LOJA = {
   // ===== 1. FOTOS =====
   // Coloque os arquivos na pasta img/fotos/ e escreva o nome aqui.
   // Enquanto a foto não existir, o site mostra o desenho do cookie.
-  // fotosPartido: foto parada no topo, por sabor. Quem tiver foto aqui perde a animação de abrir o cookie.
   // fotos: a foto quadrada do sabor, usada nos cards, na caixa e na sacola.
-  fotosPartido: {},
   fotos: {
     coffee: 'img/fotos/coffee.jpg',
     redvelvet: 'img/fotos/redvelvet.jpg',
@@ -20,8 +18,33 @@ window.CHAGAS_LOJA = {
     biscoff: 'img/fotos/biscoff.jpg',
     camafeu: 'img/fotos/camafeu.jpg',
     nyc: 'img/fotos/nyc.jpg',
-    americano: 'img/fotos/americano.jpg'
+    americano: 'img/fotos/americano.jpg',
+    ninho: 'img/fotos/ninho.jpg',
+    nutellacrocante: 'img/fotos/nutellacrocante.jpg',
+    kinderbueno: 'img/fotos/kinderbueno.jpg',
+    kinderbuenowhite: 'img/fotos/kinderbuenowhite.jpg',
+    napolitano: 'img/fotos/napolitano.jpg',
+    brigadeiro: 'img/fotos/brigadeiro.jpg',
+    ovomaltine: 'img/fotos/ovomaltine.jpg',
+    duo: 'img/fotos/duo.jpg',
+    bichodepe: 'img/fotos/bichodepe.jpg',
+    castanha: 'img/fotos/castanha.jpg',
+    smore: 'img/fotos/smore.jpg',
+    sorvete: 'img/fotos/sorvete.jpg'
   },
+
+  // abertura: os cookies de verdade que abrem no topo, na ordem em que aparecem.
+  // Cada arquivo é uma folha de 30 quadros tirada do vídeo do sabor (ferramentas/extrair-abertura.js).
+  abertura: [
+    { id: 'redvelvet', arquivo: 'img/abertura/redvelvet.webp', quadros: 30, colunas: 6 },
+    { id: 'ninhonutella', arquivo: 'img/abertura/ninhonutella.webp', quadros: 30, colunas: 6 },
+    { id: 'kinder', arquivo: 'img/abertura/kinder.webp', quadros: 30, colunas: 6 },
+    { id: 'triplo', arquivo: 'img/abertura/triplo.webp', quadros: 30, colunas: 6 },
+    { id: 'nutella', arquivo: 'img/abertura/nutella.webp', quadros: 30, colunas: 6 },
+    { id: 'sonhodevalsa', arquivo: 'img/abertura/sonhodevalsa.webp', quadros: 30, colunas: 6 },
+    { id: 'camafeu', arquivo: 'img/abertura/camafeu.webp', quadros: 30, colunas: 6 },
+    { id: 'chocolatissimo', arquivo: 'img/abertura/chocolatissimo.webp', quadros: 30, colunas: 6 }
+  ],
 
   // ===== 2. MAIS PEDIDOS E SELOS =====
   // De 4 a 6 sabores, na ordem em que aparecem.
@@ -44,10 +67,10 @@ window.CHAGAS_LOJA = {
   // precoAPartir: número (ex.: 120) ou null. antecedencia: texto (ex.: '48h') ou ''.
   // foto: 'img/fotos/arquivo.jpg' ou ''. Sem foto, aparece um desenho.
   encomendas: [
-    { id: 'cookietonie', nome: 'Cookietonie', desc: 'Nosso chocotone de cookie, para a ceia e para presentear.', precoAPartir: 10, antecedencia: '', foto: '', desenho: 'triplo' },
+    { id: 'cookietonie', nome: 'Cookietonie', desc: 'Nosso chocotone de cookie, para a ceia e para presentear.', precoAPartir: 10, antecedencia: '', foto: 'img/fotos/cookietonie.jpg', desenho: 'triplo' },
     { id: 'tortas', nome: 'Tortas', desc: 'Torta de cookie para aniversário e comemorações.', precoAPartir: 10, antecedencia: '', foto: '', desenho: 'nutella' },
     { id: 'mini', nome: 'Mini cookies', desc: 'Pequenos, para festas, eventos e mesas de doces.', precoAPartir: 10, antecedencia: '', foto: '', desenho: 'americano' },
-    { id: 'presente', nome: 'Caixas para presente e empresas', desc: 'Caixas montadas para presentear clientes, equipes e amigos.', precoAPartir: 10, antecedencia: '', foto: '', desenho: 'redvelvet' }
+    { id: 'presente', nome: 'Caixas para presente e empresas', desc: 'Caixas montadas para presentear clientes, equipes e amigos.', precoAPartir: 10, antecedencia: '', foto: 'img/fotos/presente.jpg', desenho: 'redvelvet' }
   ],
 
   // ===== 5. INFORMAÇÕES PRÁTICAS =====

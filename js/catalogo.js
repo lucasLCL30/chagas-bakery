@@ -129,23 +129,8 @@
     }
   }
 
-  // confere quais fotos de js/loja.js já existem; as que faltam ficam com o desenho
-  function verificarFotos() {
-    const loja = g.CHAGAS_LOJA || {};
-    const urls = new Set();
-    [loja.fotos, loja.fotosPartido].forEach(m => Object.values(m || {}).forEach(u => u && urls.add(u)));
-    (loja.encomendas || []).forEach(e => e.foto && urls.add(e.foto));
-    const ok = new Set();
-    return Promise.all(Array.from(urls).map(u => new Promise(fim => {
-      const img = new Image(), t = setTimeout(fim, 4000);
-      img.onload = () => { ok.add(u); clearTimeout(t); fim(); };
-      img.onerror = () => { clearTimeout(t); fim(); };
-      img.src = u;
-    }))).then(() => { g.CHAGAS_FOTOS_OK = ok; });
-  }
-
   g.ChagasCatalogo = { lerCSV, montar };
-  Promise.all([carregar(), verificarFotos()]).then(([itens]) => {
+  carregar().then(itens => {
     g.CHAGAS_CATALOGO = itens;
     const s = document.createElement('script');
     s.src = 'js/app.js';

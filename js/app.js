@@ -13,33 +13,33 @@
   // Em cada sabor dá para pôr:
   //   ifood: 25         -> preço no iFood; se for maior, aparece "R$ X a menos que no iFood"
   //   disponivel: false -> aparece "Esgotado" e não dá para pedir (é o "estoque")
-  //   destaque: true    -> aparece no seletor do cookie partido, no topo
+  //   destaque: true    -> vai para o topo só se a lista "abertura" de js/loja.js estiver vazia
   //   caixa: false      -> não entra na "Monte sua caixa"
   //   especial: true    -> selo "Edição especial" (Natal, Páscoa...)
   //   quantidade: 12    -> o cliente não consegue pedir mais do que isso
   const SABORES_PADRAO = [
-    { id: 'coffee', nome: 'Coffee & Caramel', preco: 16, destaque: true, desc: 'Massa amanteigada com café, gotas de chocolate e caramelo.' },
-    { id: 'redvelvet', nome: 'Red Velvet', preco: 16, destaque: true, desc: 'Massa tradicional amanteigada na cor vermelha, com recheio de chocolate branco.' },
-    { id: 'triplo', nome: 'Triplo Chocolate', preco: 16, destaque: true, desc: 'Massa amanteigada de cacau black, gotas de chocolate e recheio cremoso de chocolate branco.' },
-    { id: 'ninhonutella', nome: 'Ninho com Nutella', preco: 16, destaque: true, desc: 'Massa de leite amanteigada com recheio mega cremoso de Ninho e Nutella.' },
-    { id: 'nutella', nome: 'Nutella', preco: 16, desc: 'Massa tradicional amanteigada com um toque de baunilha, recheada de Nutella.' },
-    { id: 'ninho', nome: 'Ninho', preco: 16, desc: 'Massa de leite amanteigada com recheio mega cremoso de Ninho.' },
+    { id: 'coffee', nome: 'Coffee & Caramel', preco: 16, destaque: true, desc: 'Massa amanteigada com café e gotas de chocolate, recheio de caramelo salgado e flor de sal.' },
+    { id: 'redvelvet', nome: 'Red Velvet', preco: 16, destaque: true, desc: 'Massa vermelha amanteigada com baunilha e recheio cremoso de 4 leites com cream cheese.' },
+    { id: 'triplo', nome: 'Triplo Chocolate', preco: 16, destaque: true, desc: 'Massa amanteigada de cacau black, gotas de chocolate nobre e recheio cremoso de chocolate branco.' },
+    { id: 'ninhonutella', nome: 'Ninho com Nutella', preco: 16, destaque: true, desc: 'Massa de leite com gotas de chocolate branco, recheio de Nutella e brigadeiro de leite Ninho, polvilhada com Ninho.' },
+    { id: 'nutella', nome: 'Nutella', preco: 16, desc: 'Massa amanteigada com baunilha e gotas de chocolate, recheada de Nutella.' },
+    { id: 'ninho', nome: 'Ninho', preco: 16, desc: 'Massa de leite com gotas de chocolate branco e recheio de brigadeiro de leite Ninho, polvilhada com Ninho.' },
     { id: 'nutellacrocante', nome: 'Nutella Crocante', preco: 17, desc: 'Nutella com um toque crocante.' },
-    { id: 'kinder', nome: 'Kinder', preco: 17, desc: 'Massa tradicional amanteigada com um toque de baunilha e Kinder.' },
+    { id: 'kinder', nome: 'Kinder', preco: 17, desc: 'Massa amanteigada com baunilha e gotas de chocolate, com recheio cremoso de Kinder.' },
     { id: 'kinderbueno', nome: 'Kinder Bueno', preco: 17, destaque: true, desc: 'Massa de chocolate com Kinder Bueno.' },
     { id: 'kinderbuenowhite', nome: 'Kinder Bueno White', preco: 17, desc: 'Massa amanteigada com Kinder Bueno White.' },
-    { id: 'napolitano', nome: 'Napolitano', preco: 15, destaque: true, desc: 'Cookie 3 em 1: morango, Ninho e Nutella.' },
-    { id: 'brigadeiro', nome: 'Brigadeiro', preco: 15, destaque: true, desc: 'Massa de cacau com um delicioso recheio de brigadeiro.' },
-    { id: 'chocolatissimo', nome: 'Chocolatíssimo', preco: 16, desc: 'Como o próprio nome diz: é muuuito chocolate.' },
-    { id: 'sonhodevalsa', nome: 'Sonho de Valsa', preco: 16.5, desc: 'Massa de chocolate amanteigada com recheio cremoso e Sonho de Valsa.' },
-    { id: 'ovomaltine', nome: 'Ovomaltine', preco: 17, desc: 'Massa tradicional amanteigada com um toque de baunilha e Ovomaltine.' },
-    { id: 'biscoff', nome: 'Biscoff', preco: 20, desc: 'Massa tradicional amanteigada com um toque de baunilha e Biscoff.' },
-    { id: 'duo', nome: 'Duo', preco: 16, desc: 'Massa tradicional amanteigada de chocolate com dois chocolates juntos.' },
-    { id: 'camafeu', nome: 'Camafeu', preco: 16, desc: 'Massa tradicional amanteigada com um toque de baunilha, no sabor do doce camafeu.' },
-    { id: 'bichodepe', nome: 'Bicho de Pé', preco: 15, desc: 'Massa amanteigada com gotas de chocolate e o sabor de morango do bicho de pé.' },
+    { id: 'napolitano', nome: 'Napolitano', preco: 15, destaque: true, desc: 'Massa de Ninho com gotas de chocolate, recheio de Nutella e brigadeiro de morango.' },
+    { id: 'brigadeiro', nome: 'Brigadeiro', preco: 15, destaque: true, desc: 'Massa de cacau com recheio de brigadeiro gourmet cremoso.' },
+    { id: 'chocolatissimo', nome: 'Chocolatíssimo', preco: 16, desc: 'Massa de cacau com gotas de chocolate ao leite e recheio cremoso de ganache meio amargo.' },
+    { id: 'sonhodevalsa', nome: 'Sonho de Valsa', preco: 16.5, desc: 'Massa de chocolate com gotas de chocolate, recheio cremoso de Sonho de Valsa e o bombom por cima.' },
+    { id: 'ovomaltine', nome: 'Ovomaltine', preco: 17, desc: 'Massa com baunilha, flocos de Ovomaltine e gotas de chocolate, com recheio cremoso e crocante de Ovomaltine.' },
+    { id: 'biscoff', nome: 'Biscoff', preco: 20, desc: 'Massa com baunilha e gotas de chocolate, com recheio de creme Biscoff e o biscoito.' },
+    { id: 'duo', nome: 'Duo', preco: 16, desc: 'Massa de chocolate com baunilha e gotas de chocolate, com recheio cremoso de chocolate e chocolate branco.' },
+    { id: 'camafeu', nome: 'Camafeu', preco: 16, desc: 'Massa com baunilha e gotas de chocolate, com recheio de brigadeiro de noz-pecã.' },
+    { id: 'bichodepe', nome: 'Bicho de Pé', preco: 15, desc: 'Massa com gotas de chocolate e recheio de bicho de pé, polvilhada com Nesquik.' },
     { id: 'castanha', nome: 'Castanha de Caju', preco: 15, desc: 'Massa amanteigada com castanha de caju.' },
     { id: 'smore', nome: 'S’more', preco: 15, desc: 'Massa amanteigada com gotas de chocolate, recheada de marshmallow.' },
-    { id: 'nyc', nome: 'NYC (New York City)', preco: 11, destaque: true, desc: 'Massa tradicional amanteigada com um toque de baunilha, no estilo de Nova York.' },
+    { id: 'nyc', nome: 'NYC (New York City)', preco: 11, destaque: true, desc: 'Massa amanteigada com baunilha, muita noz-pecã e gotas de chocolate.' },
     { id: 'americano', nome: 'Americano', preco: 10, desc: 'Massa de baunilha amanteigada com muito chocolate.' },
     { id: 'sorvete', nome: 'Cookie + Sorvete', preco: 20.9, caixa: false, desc: 'Seu cookie favorito com uma bola de sorvete de creme ou chocolate.' }
   ];
@@ -60,7 +60,6 @@
     if (!lista.some(s => s.destaque)) lista.slice(0, 8).forEach(s => { s.destaque = true; });
     return lista;
   })(window.CHAGAS_CATALOGO);
-  const DESTAQUES = SABORES.filter(s => s.destaque);
   const NA_CAIXA = SABORES.filter(s => s.caixa !== false);
   const DESCONTO = { 4: 0.05, 6: 0.1, 12: 0.15 };
   const CHAVE = 'chagas-sacola-v1';
@@ -75,12 +74,26 @@
   // ===== Imagens dos cookies =====
   // textos e fotos editáveis ficam em js/loja.js
   const L = window.CHAGAS_LOJA || {};
-  const FOTOS_OK = window.CHAGAS_FOTOS_OK || new Set();
-  const fotoOk = url => (url && FOTOS_OK.has(url) ? url : '');
-  const IMG = {};
-  // ordem: foto da planilha, foto de js/loja.js que já existe, desenho
-  SABORES.forEach(s => { IMG[s.id] = s.foto || fotoOk((L.fotos || {})[s.id]) || CookieArt.render(s.id, 440, { ratio: 0.42 }).canvas.toDataURL('image/png'); });
+  const desenho = id => CookieArt.render(id, 440, { ratio: 0.42 }).canvas.toDataURL('image/png');
+  const IMG = {}, SABOR_DA_FOTO = {};
+  // ordem: foto da planilha, foto de js/loja.js, desenho
+  SABORES.forEach(s => {
+    const foto = s.foto || (L.fotos || {})[s.id];
+    IMG[s.id] = foto || desenho(s.id);
+    if (foto) SABOR_DA_FOTO[foto] = s.id;
+  });
   const ehFoto = id => !/^data:/.test(IMG[id]);
+  // foto que não carregar vira desenho, sem segurar o resto da página
+  document.addEventListener('error', e => {
+    const img = e.target, src = img.tagName === 'IMG' && img.getAttribute('src'), id = src && SABOR_DA_FOTO[src];
+    if (!id) return;
+    const troca = desenho(id);
+    if (IMG[id] === src) IMG[id] = troca;
+    img.src = troca;
+    const card = img.closest('.sabor, .enc');
+    if (card) card.classList.remove('com-foto');
+  }, true);
+  const DESTAQUES = AberturaReal.topo(L.abertura, SABORES);
 
   // ===== Estado da sacola =====
   function dadosPadrao() {
@@ -305,17 +318,21 @@
     };
   }
 
-  // ===== Abertura: o cookie que se parte =====
-  let heroSabor = SABORES[0].id;
+  // ===== Abertura: o cookie de verdade que se abre =====
+  let heroSabor = DESTAQUES[0].id;
   const hero = (function () {
-    const area = $('.palco-area'), cv = $('#cookie-aberto'), fundo = $('#toalhinha'), dica = $('.dica');
+    const area = $('.palco-area'), cv = $('#cookie-aberto'), fundo = $('#toalhinha'), dica = $('.dica'), foto = $('.foto-partido');
     const ctx = cv.getContext('2d');
-    const REPOUSO = 0.5;
-    let art = null, brk = null, p = 0, raf = 0, id = heroSabor, px = 0;
-    const back = t => { const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
-    const entra = t => t * t;
-    function preparar() { art = CookieArt.render(id, px, { ratio: 0.33 }); brk = CookieArt.makeBreak(art); }
-    function desenhar() { if (art) CookieArt.drawBroken(ctx, art, brk, p); }
+    const MARGEM = 0.085, ABRIR = 1900, FECHAR = 280;
+    const receitas = {};
+    (L.abertura || []).forEach(a => { receitas[a.id] = a; });
+    let id = null, folha = null, p = 0, raf = 0, px = 0, naTela = false, esperando = false, toque = null;
+    const suave = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2);
+
+    function desenhar() {
+      ctx.clearRect(0, 0, px, px);
+      if (folha) folha.desenhar(ctx, px, MARGEM, p);
+    }
     function medir() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const novo = Math.round(area.clientWidth * dpr);
@@ -326,57 +343,102 @@
       const f = fundo.getContext('2d');
       f.clearRect(0, 0, px, px);
       f.drawImage(CookieArt.renderDoily(px), 0, 0);
-      preparar();
       desenhar();
     }
-    function animar(para, dur, ease, fim) {
+    function animar(para, dur, fim) {
       cancelAnimationFrame(raf);
       if (reduzido) { p = para; desenhar(); if (fim) fim(); return; }
       const de = p, t0 = performance.now();
       const quadro = agora => {
-        const t = Math.min(1, (agora - t0) / dur);
-        p = de + (para - de) * ease(t);
+        const t = Math.max(0, Math.min(1, (agora - t0) / dur));
+        p = de + (para - de) * suave(t);
         desenhar();
         if (t < 1) raf = requestAnimationFrame(quadro);
         else if (fim) fim();
       };
       raf = requestAnimationFrame(quadro);
     }
-    let arrastando = false, x0 = 0, p0 = 0;
+    // abre quando o cookie está visível: no celular ele fica abaixo do texto
+    function abrir() {
+      p = reduzido ? 1 : 0;
+      desenhar();
+      if (reduzido) return;
+      if (naTela) animar(1, ABRIR); else esperando = true;
+    }
+    function apareceu(sim) {
+      naTela = sim;
+      if (sim && esperando) { esperando = false; animar(1, ABRIR); }
+    }
+
+    // arrastar para qualquer lado junta as metades e abre conforme o dedo anda
+    function seguir() {
+      if (!toque || !toque.andou) return;
+      p = reduzido ? toque.alvo : p + (toque.alvo - p) * 0.3;
+      desenhar();
+      raf = requestAnimationFrame(seguir);
+    }
     cv.addEventListener('pointerdown', e => {
-      arrastando = true; x0 = e.clientX; p0 = p;
-      cancelAnimationFrame(raf);
+      if (!folha || e.button > 0) return;
+      toque = { x: e.clientX, largura: cv.getBoundingClientRect().width, andou: false, alvo: 0 };
       try { cv.setPointerCapture(e.pointerId); } catch (erro) { /* sem captura, segue igual */ }
-      cv.classList.add('arrastando');
-      dica.classList.add('sumiu');
     });
     cv.addEventListener('pointermove', e => {
-      if (!arrastando) return;
-      const r = cv.getBoundingClientRect(), c = r.left + r.width / 2;
-      const d = Math.abs(e.clientX - c) - Math.abs(x0 - c);
-      p = Math.max(0.03, Math.min(1, p0 + d / (r.width * 0.26)));
-      desenhar();
+      if (!toque) return;
+      const dx = e.clientX - toque.x;
+      if (!toque.andou) {
+        if (Math.abs(dx) <= AberturaReal.FOLGA) return;
+        toque.andou = true;
+        esperando = false;
+        cancelAnimationFrame(raf);
+        cv.classList.add('arrastando');
+        dica.classList.add('sumiu');
+        raf = requestAnimationFrame(seguir);
+      }
+      toque.alvo = AberturaReal.pDaDistancia(dx, toque.largura);
     });
-    function soltar() {
-      if (!arrastando) return;
-      arrastando = false;
+    function soltar(e) {
+      if (!toque) return;
+      const andou = toque.andou;
+      toque = null;
       cv.classList.remove('arrastando');
-      animar(REPOUSO, 750, back);
+      if (andou) animar(1, 250 + (1 - p) * 1100);
+      // toque parado repete a abertura; rolar a página não conta
+      else if (e.type === 'pointerup' && !reduzido) animar(0, FECHAR, () => animar(1, ABRIR));
     }
     cv.addEventListener('pointerup', soltar);
     cv.addEventListener('pointercancel', soltar);
+
     if ('ResizeObserver' in window) new ResizeObserver(() => medir()).observe(area);
     else window.addEventListener('resize', medir);
+    if ('IntersectionObserver' in window) new IntersectionObserver(v => apareceu(v[v.length - 1].intersectionRatio >= 0.5), { threshold: [0, 0.5] }).observe(area);
+    else naTela = true;
     medir();
     return {
-      abrir() { p = 0; desenhar(); setTimeout(() => animar(REPOUSO, 1500, back), reduzido ? 0 : 450); },
-      trocar(novo) {
+      // a foto do sabor aparece na hora; a abertura entra por cima quando a folha chega
+      mostrar(novo) {
         if (novo === id) return;
-        animar(0, 230, entra, () => { id = novo; preparar(); animar(REPOUSO, 1000, back); });
+        id = novo;
+        if (folha) folha.soltar();
+        folha = null;
+        toque = null;
+        esperando = false;
+        cancelAnimationFrame(raf);
+        foto.src = IMG[novo];
+        area.classList.remove('pronta');
+        desenhar();
+        const receita = receitas[novo];
+        if (!receita) return;
+        AberturaReal.carregar(receita).then(f => {
+          if (id !== novo) { f.soltar(); return; }
+          folha = f;
+          area.classList.add('pronta');
+          if (!reduzido && cv.animate) cv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240 });
+          abrir();
+        }, () => { /* fica a foto do sabor */ });
       },
       retangulo() {
-        const r = cv.getBoundingClientRect(), d = r.width * 0.66;
-        return { left: r.left + (r.width - d) / 2, top: r.top + (r.height - d) / 2, width: d, height: d };
+        const r = foto.getBoundingClientRect();
+        return { left: r.left, top: r.top, width: r.width, height: r.height };
       }
     };
   })();
@@ -393,11 +455,6 @@
     $('#hero-desc').textContent = s.desc;
     $('#hero-preco').textContent = brl(s.preco);
     $('#cookie-aberto').setAttribute('aria-label', `Cookie ${s.nome} partido ao meio, mostrando o recheio`);
-    // com foto real do cookie partido, ela entra no lugar do desenho
-    const foto = fotoOk((L.fotosPartido || {})[id]), img = $('.foto-partido');
-    img.hidden = !foto;
-    if (foto) { img.src = foto; img.alt = `Cookie ${s.nome} partido ao meio, mostrando o recheio`; }
-    $('.palco-area').classList.toggle('com-foto', !!foto);
     $$('.seletor button').forEach(b => {
       const sim = b.dataset.ver === id;
       b.setAttribute('aria-checked', String(sim));
@@ -405,7 +462,7 @@
       if (sim && focar) b.focus();
     });
     renderCompras();
-    hero.trocar(id);
+    hero.mostrar(id);
   }
   $('.seletor').addEventListener('keydown', e => {
     const i = DESTAQUES.findIndex(s => s.id === heroSabor);
@@ -743,7 +800,7 @@
     [4, 38, 3], [34, 40, -14], [62, 37, 11]
   ];
   const SABORES_POTE = ['classico', 'nutella', 'redvelvet', 'ninho', 'kinder', 'brigadeiro', 'ovomaltine', 'biscoff', 'triplo']
-    .map((id, i) => IMG[id] || IMG[SABORES[i % SABORES.length].id]);
+    .map(desenho);
   let noPote = -1;
   function encherPote(qtd) {
     const antes = noPote < 0 || reduzido ? qtd : noPote;
@@ -908,7 +965,8 @@
     const lista = L.encomendas || [];
     $('#encomendas').hidden = !lista.length;
     $('.enc-lista').innerHTML = lista.map(e => {
-      const foto = fotoOk(e.foto);
+      const foto = e.foto;
+      if (foto) SABOR_DA_FOTO[foto] = e.desenho || 'classico';
       const img = foto || CookieArt.render(e.desenho || 'classico', 440, { ratio: 0.42 }).canvas.toDataURL('image/png');
       const preco = e.precoAPartir ? `A partir de ${brl(Number(e.precoAPartir))}` : 'Valor sob consulta';
       const msg = `Olá! Quero fazer uma encomenda de ${e.nome.toLowerCase()} para o dia ___.`;
@@ -962,5 +1020,4 @@
   renderCaixa();
   renderFid();
   mostrarCartao();
-  hero.abrir();
 })();
