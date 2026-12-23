@@ -66,7 +66,7 @@ window.CHAGAS_LOJA = {
   // ===== 3. BANNER DO TOPO (Natal, Páscoa, verão...) =====
   banner: {
     ligado: true,
-    texto: 'Chocotone de cookie: encomendas abertas para o Natal',
+    texto: 'Cookie pie e mini cookies por encomenda: peça com 2 dias de antecedência',
     link: '#encomendas',
     botao: 'Encomendar'
   },
@@ -89,6 +89,6 @@ window.CHAGAS_LOJA = {
     horarios: 'Quarta, das 18h às 23h15. Nos outros dias, das 11h às 23h15.',
     pedidoMinimo: 'R$ 25',
     pagamento: 'Pix, cartão (por link ou na maquininha) e dinheiro',
-    retirada: ''
+    retirada: 'Em Guarujá. Passamos o endereço pelo WhatsApp depois do pedido.'
   }
 };
