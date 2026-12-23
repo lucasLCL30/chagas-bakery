@@ -5,21 +5,22 @@ window.CHAGAS_LOJA = {
   // ===== 1. FOTOS =====
   // Coloque os arquivos na pasta img/fotos/ e escreva o nome aqui.
   // Enquanto a foto não existir, o site mostra o desenho do cookie.
-  // fotosPartido: a foto grande do topo (o cookie partido com o recheio escorrendo), por sabor.
-  // fotos: a foto do cookie inteiro, nos cards dos sabores, na caixa e na sacola.
-  fotosPartido: {
-    coffee: 'img/fotos/coffee-partido.jpg',
-    redvelvet: 'img/fotos/redvelvet-partido.jpg',
-    ninhonutella: 'img/fotos/ninhonutella-partido.jpg',
-    kinder: 'img/fotos/kinder-partido.jpg',
-    triplo: 'img/fotos/triplo-partido.jpg'
-  },
+  // fotosPartido: foto parada no topo, por sabor. Quem tiver foto aqui perde a animação de abrir o cookie.
+  // fotos: a foto quadrada do sabor, usada nos cards, na caixa e na sacola.
+  fotosPartido: {},
   fotos: {
     coffee: 'img/fotos/coffee.jpg',
     redvelvet: 'img/fotos/redvelvet.jpg',
     ninhonutella: 'img/fotos/ninhonutella.jpg',
     kinder: 'img/fotos/kinder.jpg',
-    triplo: 'img/fotos/triplo.jpg'
+    triplo: 'img/fotos/triplo.jpg',
+    nutella: 'img/fotos/nutella.jpg',
+    chocolatissimo: 'img/fotos/chocolatissimo.jpg',
+    sonhodevalsa: 'img/fotos/sonhodevalsa.jpg',
+    biscoff: 'img/fotos/biscoff.jpg',
+    camafeu: 'img/fotos/camafeu.jpg',
+    nyc: 'img/fotos/nyc.jpg',
+    americano: 'img/fotos/americano.jpg'
   },
 
   // ===== 2. MAIS PEDIDOS E SELOS =====
