@@ -205,10 +205,10 @@ button, input, textarea { font: inherit; color: inherit; }
   box-shadow: inset 0 0 0 6px #B68A5D, inset 0 14px 26px rgba(80, 45, 20, .35), 0 18px 34px rgba(80, 45, 20, .28);
   max-width: 560px;
 }
-.vagas { display: grid; gap: 12px; }
-.vagas[data-tam="4"] { grid-template-columns: repeat(2, 1fr); max-width: 380px; margin: 0 auto; }
+.vagas { display: grid; gap: 16px; }
+.vagas[data-tam="4"] { grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 380px; margin: 0 auto; }
 .vagas[data-tam="6"] { grid-template-columns: repeat(3, 1fr); }
-.vagas[data-tam="12"] { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.vagas[data-tam="12"] { grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .vaga {
   position: relative; display: block; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%;
   background:
@@ -216,7 +216,8 @@ button, input, textarea { font: inherit; color: inherit; }
     repeating-conic-gradient(#F8F1EC 0 6deg, #E6D7CC 6deg 12deg);
   box-shadow: inset 0 2px 6px rgba(90, 50, 30, .22);
 }
-.vaga img { position: absolute; inset: -4%; width: 108%; height: 108%; max-width: none; }
+/* a foto fica dentro da forminha, com a borda de papel à mostra */
+.vaga img { position: absolute; inset: 7%; width: 86%; height: 86%; max-width: none; }
 button.vaga { cursor: pointer; }
 button.vaga:hover img { transform: rotate(-6deg) scale(.96); transition: transform .15s ease; }
 .vaga img.caiu { animation: cair .35s cubic-bezier(.3, 1.4, .5, 1); }
