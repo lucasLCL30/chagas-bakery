@@ -245,13 +245,14 @@
     ajustarSabores();
   }
 
-  // "Todos os sabores" começa com poucas fileiras: a seguinte mostra só a foto, embaçada, e "Ver mais" abre o resto
-  let tudoAberto = false;
+  // "Todos os sabores" abre por partes: poucas fileiras, a seguinte só com a foto embaçada, e cada "Ver mais" solta outras
+  const FILEIRAS = { 2: [3, 5], 3: [4, 3], 4: [3, 2] }; // colunas da tela: [fileiras no começo, fileiras a mais por toque]
+  let toques = 0;
   function ajustarSabores() {
     const grade = $('.grade-todos'), itens = $$('.sabor', grade);
     const colunas = getComputedStyle(grade).gridTemplateColumns.split(' ').length;
-    const normais = colunas * (colunas === 2 ? 3 : 4); // celular: 3 fileiras de 2; telas maiores: 4 fileiras
-    const fechado = !tudoAberto && itens.length > normais;
+    const [inicio, passo] = FILEIRAS[colunas], normais = colunas * (inicio + passo * toques);
+    const fechado = itens.length - normais >= colunas; // só embaça fileira completa: o que sobra de uma aparece junto
     itens.forEach((li, i) => {
       const espiada = fechado && i >= normais && i < normais + colunas;
       li.hidden = fechado && i >= normais + colunas;
@@ -265,20 +266,20 @@
     });
     $('.ver-mais').hidden = !fechado;
   }
-  function abrirSabores() {
+  function abrirMais() {
     const primeiro = $('.espiada');
-    tudoAberto = true;
+    toques++;
     ajustarSabores();
     if (primeiro) { primeiro.tabIndex = -1; primeiro.focus({ preventScroll: true }); }
   }
-  // link para um sabor (o nome na abertura leva ao cartão dele): se ainda está guardado, abre a lista antes de o navegador rolar
+  // link para um sabor (o nome na abertura leva ao cartão dele): se ainda está guardado, abre até ele antes de o navegador rolar
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#sabor-"]'), li = a && document.getElementById(a.hash.slice(1));
-    if (li && (li.hidden || li.matches('.espiada'))) abrirSabores();
+    while (li && (li.hidden || li.matches('.espiada'))) abrirMais();
   }, true);
   // as mesmas medidas da .grade no css/style.css
   [720, 1080].forEach(l => window.matchMedia(`(min-width: ${l}px)`).addEventListener('change', ajustarSabores));
-  $('.grade-todos').addEventListener('click', e => { if (e.target.closest('.espiada')) abrirSabores(); });
+  $('.grade-todos').addEventListener('click', e => { if (e.target.closest('.espiada')) abrirMais(); });
 
   function renderCompras() {
     $$('.grade .compra').forEach(el => { el.innerHTML = controleCompra(el.dataset.sabor); });
@@ -591,7 +592,7 @@
     if (!t) return;
     const ds = t.dataset;
     if ('verMais' in ds) {
-      abrirSabores();
+      abrirMais();
     } else if (ds.add) {
       const id = ds.add, primeiro = !qtdUnidade(id);
       let origem = null;
