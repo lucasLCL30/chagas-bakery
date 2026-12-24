@@ -502,9 +502,25 @@ html.em-ferias .btn-whats { opacity: .5; }
 
 /* ---------- sabores: mais pedidos e todos ---------- */
 .grade-titulo { font-size: clamp(1.7rem, 3.4vw, 2.3rem); margin: 0 0 20px; }
-.grade-destaque { margin-bottom: 64px; }
+/* os mais pedidos ficam todos numa linha só, para chegar logo aos outros sabores */
+.grade-destaque { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); gap: 20px; margin-bottom: 48px; }
+.grade-destaque h3 { font-size: clamp(1.15rem, 1.5vw, 1.35rem); }
+.grade-destaque p { font-size: .88rem; line-height: 1.42; }
+.grade-destaque .selo-especial { font-size: .92rem; }
+.grade-destaque .sabor-compra { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 8px; }
+.grade-destaque .compra, .grade-destaque .passo { display: flex; justify-content: space-between; align-items: center; }
+.grade-destaque .btn-mais, .grade-destaque .passo { flex: 1; }
+/* em tela estreita a linha anda para o lado com o dedo */
+@media (max-width: 899px) {
+  .grade-destaque {
+    --beira: 20px; grid-auto-columns: clamp(122px, 38vw, 160px); gap: 12px;
+    margin: -10px calc(var(--beira) * -1) 30px; padding: 10px var(--beira) 14px; scroll-padding: 0 var(--beira);
+    overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--rosa) transparent;
+  }
+  .grade-destaque .sabor { scroll-snap-align: start; }
+}
+@media (min-width: 720px) and (max-width: 899px) { .grade-destaque { --beira: 32px; } }
 .grade-destaque + .grade-titulo { padding-top: 40px; border-top: 2px dashed rgba(141, 98, 104, .35); }
-@media (min-width: 1080px) { .grade-destaque { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .sabor.com-foto img { margin: 0 0 6px; object-fit: cover; border-radius: 22px; }
 .selo-mais { background: var(--chocolate); }
 .selo-novo { background: #1F7A54; }

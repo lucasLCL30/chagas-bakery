@@ -249,7 +249,11 @@
   function renderContadores() {
     const n = contagem();
     $('.contador').textContent = n;
+    // com a barra na tela a abertura encolhe (style.css): segura a página no lugar para o botão não fugir do dedo
+    const sabores = $('#sabores'), antes = sabores.getBoundingClientRect().top;
     $('.barra').hidden = n === 0;
+    const pulo = sabores.getBoundingClientRect().top - antes;
+    if (pulo && window.scrollY > 0) window.scrollBy({ top: pulo, behavior: 'instant' });
     $('.barra-qtd').textContent = n === 1 ? '1 cookie' : n + ' cookies';
     $('.barra-total').textContent = brl(total());
   }
