@@ -1,6 +1,7 @@
 /* O que aparece antes de tudo: a faixa do topo e a abertura, com fotos e vídeos dos cookies se revezando.
    A lista fica em js/loja.js, em "topo". Os arquivos ficam em img/topo/:
-   foto = ID-480.webp e ID-640.webp; vídeo = ID.mp4 e ID-480.webp (o último quadro, para quando o vídeo não abre). */
+   ID-pc e ID-cel, um jogo para o computador (em pé) e outro para o celular (mais de perto).
+   Foto = .webp; vídeo = .mp4 e .webp (o último quadro, para quando o vídeo não abre). */
 (function (g) {
   'use strict';
   const L = g.CHAGAS_LOJA || {}, CADA = 4, FOTO = 2.6, DESISTE = 6000;
@@ -39,6 +40,9 @@
     const palco = $('.palco'), trilho = $('.trilho'), nome = $('.palco .nome'), pausa = $('.pausa');
     const lista = L.topo || [], cenas = mistura(lista, g.VISITA || 0);
     if (!cenas.length) return;
+    const largo = g.LARGO || g.matchMedia('(min-width: 900px)'); // a mesma medida do css/style.css
+    const arquivo = (c, fim) => `img/topo/${c.arquivo || c.id}-${largo.matches ? 'pc' : 'cel'}.${fim}`;
+    const tamanho = e => { e.width = 696; e.height = largo.matches ? 928 : 766; };
     const rede = navigator.connection || {}, quieto = g.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // internet fraca, economia de dados ou movimento reduzido: o vídeo vira a foto do cookie aberto
     const soFoto = quieto || rede.saveData || /2g/.test(rede.effectiveType || ''), auto = !quieto && !rede.saveData;
@@ -59,14 +63,13 @@
     }
 
     function montarFoto(c) {
-      const i = new Image(), base = 'img/topo/' + (c.arquivo || c.id);
-      i.alt = c.alt; i.width = 480; i.height = 592;
+      const i = new Image();
+      i.alt = c.alt; tamanho(i);
       if (c.foco) i.style.objectPosition = c.foco;
-      if (!c.video) { i.sizes = '(min-width: 900px) 58vw, 100vw'; i.srcset = `${base}-480.webp 480w, ${base}-640.webp 640w`; }
       if (c === cenas[0]) i.fetchPriority = 'high';
       c.filme = null;
       c.el.replaceChildren(i);
-      i.src = base + '-480.webp';
+      i.src = arquivo(c, 'webp');
       return i.decode().catch(() => { /* sem foto fica só o fundo e o nome */ });
     }
     function preparar(c) {
@@ -76,16 +79,16 @@
       palco.prepend(c.el);
       if (!c.video || soFoto) return (c.pronta = montarFoto(c));
       const v = c.filme = document.createElement('video');
-      v.muted = true; v.setAttribute('muted', ''); v.playsInline = true; v.preload = 'auto'; v.width = 480; v.height = 592; v.tabIndex = -1;
+      v.muted = true; v.setAttribute('muted', ''); v.playsInline = true; v.preload = 'auto'; tamanho(v); v.tabIndex = -1;
       if (c.foco) v.style.objectPosition = c.foco;
       v.setAttribute('role', 'img'); v.setAttribute('aria-label', c.alt);
       c.el.append(v);
       return (c.pronta = new Promise(pronto => {
         // iPhone com pouca bateria nem carrega o vídeo: depois de um tempo, fica a foto
-        const trocar = () => { clearTimeout(t); pronto(montarFoto(c)); }, t = setTimeout(trocar, DESISTE);
+        const trocar = () => { clearTimeout(t); pronto(c.filme === v ? montarFoto(c) : null); }, t = setTimeout(trocar, DESISTE);
         v.addEventListener('canplaythrough', () => { clearTimeout(t); pronto(); }, { once: true });
         v.addEventListener('error', trocar, { once: true });
-        v.src = `img/topo/${c.arquivo || c.id}.mp4`;
+        v.src = arquivo(c, 'mp4');
         v.load();
       }));
     }
@@ -162,6 +165,14 @@
       if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.4) { arrastou = true; ir(atual + (x < 0 ? 1 : -1)); }
     }, { passive: true });
     palco.addEventListener('click', () => { if (!arrastou) ir(atual + 1); arrastou = false; });
+
+    // a janela mudou de largura (ou o tablet virou): troca para o outro jogo de imagens sem apagar a que está na tela
+    largo.addEventListener('change', async () => {
+      const velhas = cenas.filter(c => c.el).map(c => c.el);
+      cenas.forEach(c => { if (c.filme) c.filme.pause(); c.el = c.pronta = c.filme = null; });
+      await ir(atual);
+      velhas.forEach(e => e.remove());
+    });
 
     // fora da tela ou em outra aba: para tudo
     let longe = false;

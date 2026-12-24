@@ -17,9 +17,10 @@
   if (!(v >= 0)) v = Math.floor(Math.random() * 6);
   window.VISITA = v;
   try { localStorage.setItem('chagas-topo', (v + 1) % 600); } catch (e) { /* modo privado */ }
-  var l = document.createElement('link'), f = 'img/topo/' + primeiras[v % 3];
+  window.LARGO = matchMedia('(min-width: 900px)'); // computador e celular têm imagens diferentes
+  var l = document.createElement('link');
   l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high';
-  l.imageSrcset = f + '-480.webp 480w, ' + f + '-640.webp 640w'; l.imageSizes = '(min-width: 900px) 58vw, 100vw';
+  l.href = 'img/topo/' + primeiras[v % 3] + (LARGO.matches ? '-pc' : '-cel') + '.webp';
   document.head.appendChild(l);
 })(['sonhodevalsa', 'triplo', 'ovomaltine']);
 </script>

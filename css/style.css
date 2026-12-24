@@ -150,6 +150,7 @@ button, input, textarea { font: inherit; color: inherit; }
 @media (min-width: 900px) {
   .hero { --borda: max(32px, calc(50vw - 558px)); flex-direction: row; align-items: stretch; min-height: min(900px, var(--tela)); }
   .palco { order: 0; flex: 0 0 58%; }
+  .cena { left: 1px; } /* sem isso aparece um risquinho claro onde a foto começa */
   .palco::after {
     background: linear-gradient(to bottom, rgba(42, 19, 12, .78), rgba(42, 19, 12, 0) 84px),
       linear-gradient(to right, var(--noite), rgba(42, 19, 12, 0) 22%),
@@ -160,7 +161,7 @@ button, input, textarea { font: inherit; color: inherit; }
   .nome b { font-size: 1.9rem; }
   .pausa { right: var(--borda); bottom: 20px; }
   .hero-texto { flex: 1; align-content: center; gap: 18px; padding: 0 0 0 var(--borda); }
-  .hero h1 { font-size: clamp(3rem, 4.6vw, 4.4rem); }
+  .hero h1 { font-size: clamp(2.6rem, min(4.6vw, 8svh), 4.4rem); } /* em tela baixa o título encolhe para o botão caber */
   .hero-local, .hero-sub { font-size: 1.2rem; }
 }
 
