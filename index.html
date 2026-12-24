@@ -78,7 +78,6 @@
     <div class="hero-texto">
       <h1 id="hero-titulo">Cookies recheados por inteiro, feitos em família desde 2017</h1>
       <p class="hero-local">Em Guarujá, SP. Entrega ou retirada.</p>
-      <p class="hero-sub">Escolha os sabores, monte uma caixa e mande o pedido pelo WhatsApp.</p>
       <a class="btn btn-principal" href="#caixa">Montar minha caixa</a>
     </div>
     <div class="palco">
@@ -208,13 +207,6 @@
           <p class="nota fid-aviso">Modo demonstração: por enquanto o cadastro fica guardado só neste aparelho.</p>
         </div>
 
-        <form id="form-nova-senha" class="fid-form" novalidate hidden>
-          <h3>Escolha sua senha nova</h3>
-          <label class="campo">Senha nova<input name="senha" type="password" autocomplete="new-password" minlength="6" required><small class="nota">Pelo menos 6 caracteres</small></label>
-          <p class="erro" role="alert" hidden></p>
-          <button class="btn btn-principal" type="submit">Salvar senha nova</button>
-        </form>
-
         <div class="fid-dentro" hidden>
           <p class="fid-ola">Olá, <span data-fid-nome></span>!</p>
           <p class="fid-status" aria-live="polite"></p>
@@ -293,6 +285,25 @@
   <span class="barra-qtd">0 cookies</span>
   <span class="barra-acao"><span class="barra-total">R$ 0,00</span> Ver sacola</span>
 </button>
+
+<!-- quem chega pelo link do e-mail: senha nova, ou outro link se aquele venceu -->
+<dialog class="janela" id="janela-senha" aria-labelledby="titulo-nova-senha">
+  <form id="form-nova-senha" class="fid-form" novalidate>
+    <h2 id="titulo-nova-senha">Escolha sua senha nova</h2>
+    <label class="campo">Senha nova<input name="senha" type="password" autocomplete="new-password" minlength="6" required><small class="nota">Pelo menos 6 caracteres</small></label>
+    <p class="erro" role="alert" hidden></p>
+    <button class="btn btn-principal" type="submit">Salvar senha nova</button>
+  </form>
+  <form id="form-outro-link" class="fid-form" novalidate hidden>
+    <h2 id="titulo-outro-link">Este link não vale mais</h2>
+    <p>Ele venceu ou já foi usado. Escreva seu e-mail para receber outro.</p>
+    <label class="campo">E-mail<input name="email" type="email" autocomplete="email" required></label>
+    <p class="erro" role="alert" hidden></p>
+    <p class="ok" role="status" hidden></p>
+    <button class="btn btn-principal" type="submit">Enviar outro link</button>
+  </form>
+  <button class="link" type="button" data-fechar-janela>Fechar</button>
+</dialog>
 
 <dialog class="sacola" id="sacola" aria-labelledby="sacola-titulo">
   <div class="sacola-topo">

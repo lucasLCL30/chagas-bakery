@@ -701,14 +701,10 @@
   }
   function animarClasse(el, nome) { el.classList.remove(nome); void el.offsetWidth; el.classList.add(nome); }
 
-  // quem chega pelo link "Criar senha nova" do e-mail vê só esse formulário até salvar
-  const fNova = $('#form-nova-senha');
-  let trocandoSenha = false;
   function renderFid(novo) {
     const dentro = !!fid.conta;
-    $('.fid-fora').hidden = dentro || trocandoSenha;
-    $('.fid-dentro').hidden = !dentro || trocandoSenha;
-    fNova.hidden = !trocandoSenha;
+    $('.fid-fora').hidden = dentro;
+    $('.fid-dentro').hidden = !dentro;
     $('[data-fid-demo]').hidden = F.modo !== 'local';
     $('.fid-aviso').hidden = F.modo !== 'local';
     if (dentro) {
@@ -787,6 +783,15 @@
   }
 
   const fCad = $('#form-cadastro'), fEnt = $('#form-entrar');
+  // quem chega pelo link do e-mail vê uma janela por cima da página: rolar até o cartão falhava com o cardápio ainda carregando
+  const janela = $('#janela-senha'), fNova = $('#form-nova-senha'), fOutro = $('#form-outro-link');
+  function abrirJanela(f) {
+    [fNova, fOutro].forEach(x => { x.hidden = x !== f; });
+    janela.setAttribute('aria-labelledby', f.querySelector('h2').id);
+    if (!janela.open) janela.showModal();
+  }
+  const irAoCartao = () => $('.fid-texto').scrollIntoView({ behavior: 'instant', block: 'start' });
+  const enviado = email => `Se ${email} tiver cadastro, o link para criar uma senha nova chega em alguns minutos. Olhe também no spam.`;
   const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   function mostrarNoForm(f, msgs, campos, ok) {
     f.querySelectorAll('input').forEach(i => i.setAttribute('aria-invalid', campos.includes(i.name) ? 'true' : 'false'));
@@ -846,7 +851,7 @@
     if (mostrarNoForm(fEnt, emailOk(email) ? [] : ['Escreva seu e-mail aqui em cima e toque de novo em "Esqueci minha senha".'], emailOk(email) ? [] : ['email'])) return;
     enviarForm(fEnt, async () => {
       await F.esqueci(email);
-      mostrarNoForm(fEnt, [], [], `Se ${email} tiver cadastro, o link para criar uma senha nova chega em alguns minutos. Olhe também no spam.`);
+      mostrarNoForm(fEnt, [], [], enviado(email));
     });
   });
   fNova.addEventListener('submit', e => {
@@ -854,12 +859,27 @@
     const senha = fNova.elements.senha.value, curta = senha.length < 6;
     if (mostrarNoForm(fNova, curta ? ['A senha precisa ter pelo menos 6 caracteres.'] : [], curta ? ['senha'] : [])) return;
     enviarForm(fNova, async () => {
-      await F.novaSenha(senha);
+      try { await F.novaSenha(senha); } catch (e) {
+        if (!e.vencido) throw e;
+        abrirJanela(fOutro);
+        return;
+      }
       fNova.reset();
-      trocandoSenha = false;
+      janela.close();
       await entrou('Senha nova salva. Você já está no seu cartão.');
+      irAoCartao();
     });
   });
+  fOutro.addEventListener('submit', e => {
+    e.preventDefault();
+    const email = fOutro.elements.email.value.trim();
+    if (mostrarNoForm(fOutro, emailOk(email) ? [] : ['Confira o e-mail.'], emailOk(email) ? [] : ['email'])) return;
+    enviarForm(fOutro, async () => {
+      await F.esqueci(email);
+      mostrarNoForm(fOutro, [], [], enviado(email));
+    });
+  });
+  $('[data-fechar-janela]').addEventListener('click', () => janela.close());
   function abrirAba(nome) {
     const cad = nome === 'cadastro';
     $$('[data-aba]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.aba === nome)));
@@ -867,16 +887,6 @@
     fEnt.hidden = cad;
   }
   $$('[data-aba]').forEach(b => b.addEventListener('click', () => abrirAba(b.dataset.aba)));
-  F.aoRecuperar(() => {
-    trocandoSenha = true;
-    renderFid();
-    fNova.scrollIntoView({ block: 'center' });
-  });
-  if (F.linkVencido) {
-    abrirAba('entrar');
-    mostrarNoForm(fEnt, ['Esse link venceu ou já foi usado. Tente entrar e, se não der, toque em "Esqueci minha senha".'], []);
-    fEnt.scrollIntoView({ block: 'center' });
-  }
   $('[data-fid-sair]').addEventListener('click', async () => { await F.sair(); await mostrarCartao(); });
   // só no modo demonstração: conta um pedido sem pedir nada
   $('[data-fid-demo]').addEventListener('click', () => registrarNoCartao({ codigo: 'DEMO', resumo: '', total: 0, brinde: temBrinde() }));
@@ -935,4 +945,21 @@
   renderCaixa();
   renderFid();
   mostrarCartao();
+
+  // chegou por um link do e-mail
+  F.aoRecuperar(() => abrirJanela(fNova));
+  if (F.linkVencido) abrirJanela(fOutro);
+  if (F.confirmacao) F.confirmacao.then(async () => {
+    await entrou('E-mail confirmado. Seu cartão já está valendo!');
+    irAoCartao();
+  }, async e => {
+    await atualizarFid();
+    if (fid.conta) avisar('Seu e-mail já está confirmado.');
+    else {
+      abrirAba('entrar');
+      mostrarNoForm(fEnt, [e.message + (e.vencido ? ' Se você já confirmou o e-mail, é só entrar.' : '')], []);
+    }
+    renderFid();
+    irAoCartao();
+  });
 })();

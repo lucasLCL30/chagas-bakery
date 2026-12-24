@@ -28,8 +28,25 @@
     let perfilCache = null;
     // o aviso de "senha nova" chega antes de o app.js carregar: fica guardado até ele perguntar
     let recuperando = false, avisarRecuperacao = null;
+
+    // os e-mails apontam para o próprio site, com um código que vale uma vez. O da senha só é usado quando a
+    // pessoa salva: o verificador de links do e-mail abre a página antes dela e gastaria o código
+    const endereco = new URL(g.location.href), codigo = endereco.searchParams.get('token_hash');
+    let codigoSenha = null, confirmacao = null;
+    const usarCodigo = async (token_hash, type) => {
+      const { error } = await sb.auth.verifyOtp({ token_hash, type });
+      if (!error) return;
+      if (error.code === 'otp_expired' || /expired|invalid/i.test(error.message)) throw Object.assign(new Error('Este link venceu ou já foi usado.'), { vencido: true });
+      falha(error);
+    };
+    if (codigo) {
+      if (endereco.searchParams.get('type') === 'recovery') { codigoSenha = codigo; recuperando = true; }
+      else { confirmacao = usarCodigo(codigo, 'email'); confirmacao.catch(() => { /* o app.js mostra */ }); }
+      ['token_hash', 'type'].forEach(p => endereco.searchParams.delete(p));
+      g.history.replaceState(null, '', endereco.href);
+    }
     sb.auth.onAuthStateChange(evento => {
-      if (evento !== 'PASSWORD_RECOVERY') return;
+      if (evento !== 'PASSWORD_RECOVERY' || recuperando) return;
       recuperando = true;
       if (avisarRecuperacao) setTimeout(avisarRecuperacao, 0);
     });
@@ -53,6 +70,7 @@
       META,
       cliente: sb,
       linkVencido,
+      confirmacao,
       async sessao() {
         const { data } = await sb.auth.getSession();
         const user = data && data.session && data.session.user;
@@ -81,6 +99,7 @@
         if (error) falha(error);
       },
       async novaSenha(senha) {
+        if (codigoSenha) { await usarCodigo(codigoSenha, 'recovery'); codigoSenha = null; }
         const { error } = await sb.auth.updateUser({ password: senha });
         if (error) falha(error);
         recuperando = false;
