@@ -315,6 +315,8 @@ button.vaga:hover img { transform: rotate(-6deg) scale(.96); transition: transfo
 .fid-fora, .fid-dentro { display: grid; gap: 14px; }
 .fid-form { display: grid; gap: 12px; justify-items: stretch; }
 .fid-form .btn { justify-self: start; }
+.fid-form .fid-esqueci { justify-self: start; min-height: 44px; }
+#form-nova-senha h3 { font-size: 1.5rem; }
 .fid-linha { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .fid-ola { font-family: var(--titulo); font-size: 1.7rem; line-height: 1.05; }
 .fid-status { font-weight: 700; font-size: 1.1rem; }

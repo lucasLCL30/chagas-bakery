@@ -701,10 +701,14 @@
   }
   function animarClasse(el, nome) { el.classList.remove(nome); void el.offsetWidth; el.classList.add(nome); }
 
+  // quem chega pelo link "Criar senha nova" do e-mail vê só esse formulário até salvar
+  const fNova = $('#form-nova-senha');
+  let trocandoSenha = false;
   function renderFid(novo) {
     const dentro = !!fid.conta;
-    $('.fid-fora').hidden = dentro;
-    $('.fid-dentro').hidden = !dentro;
+    $('.fid-fora').hidden = dentro || trocandoSenha;
+    $('.fid-dentro').hidden = !dentro || trocandoSenha;
+    fNova.hidden = !trocandoSenha;
     $('[data-fid-demo]').hidden = F.modo !== 'local';
     $('.fid-aviso').hidden = F.modo !== 'local';
     if (dentro) {
@@ -836,12 +840,43 @@
       await entrou(`Olá de novo, ${conta.nome}!`);
     });
   });
-  $$('[data-aba]').forEach(b => b.addEventListener('click', () => {
-    const cad = b.dataset.aba === 'cadastro';
-    $$('[data-aba]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+  $('[data-esqueci]').addEventListener('click', () => {
+    if (fEnt.querySelector('[type="submit"]').disabled) return; // já está enviando
+    const email = fEnt.elements.email.value.trim();
+    if (mostrarNoForm(fEnt, emailOk(email) ? [] : ['Escreva seu e-mail aqui em cima e toque de novo em "Esqueci minha senha".'], emailOk(email) ? [] : ['email'])) return;
+    enviarForm(fEnt, async () => {
+      await F.esqueci(email);
+      mostrarNoForm(fEnt, [], [], `Se ${email} tiver cadastro, o link para criar uma senha nova chega em alguns minutos. Olhe também no spam.`);
+    });
+  });
+  fNova.addEventListener('submit', e => {
+    e.preventDefault();
+    const senha = fNova.elements.senha.value, curta = senha.length < 6;
+    if (mostrarNoForm(fNova, curta ? ['A senha precisa ter pelo menos 6 caracteres.'] : [], curta ? ['senha'] : [])) return;
+    enviarForm(fNova, async () => {
+      await F.novaSenha(senha);
+      fNova.reset();
+      trocandoSenha = false;
+      await entrou('Senha nova salva. Você já está no seu cartão.');
+    });
+  });
+  function abrirAba(nome) {
+    const cad = nome === 'cadastro';
+    $$('[data-aba]').forEach(x => x.setAttribute('aria-selected', String(x.dataset.aba === nome)));
     fCad.hidden = !cad;
     fEnt.hidden = cad;
-  }));
+  }
+  $$('[data-aba]').forEach(b => b.addEventListener('click', () => abrirAba(b.dataset.aba)));
+  F.aoRecuperar(() => {
+    trocandoSenha = true;
+    renderFid();
+    fNova.scrollIntoView({ block: 'center' });
+  });
+  if (F.linkVencido) {
+    abrirAba('entrar');
+    mostrarNoForm(fEnt, ['Esse link venceu ou já foi usado. Tente entrar e, se não der, toque em "Esqueci minha senha".'], []);
+    fEnt.scrollIntoView({ block: 'center' });
+  }
   $('[data-fid-sair]').addEventListener('click', async () => { await F.sair(); await mostrarCartao(); });
   // só no modo demonstração: conta um pedido sem pedir nada
   $('[data-fid-demo]').addEventListener('click', () => registrarNoCartao({ codigo: 'DEMO', resumo: '', total: 0, brinde: temBrinde() }));

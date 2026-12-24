@@ -12,8 +12,9 @@
     if (/invalid login credentials/i.test(m)) return 'E-mail ou senha não conferem.';
     if (/email not confirmed/i.test(m)) return 'Falta confirmar o e-mail. Abra o link que enviamos para você e tente de novo.';
     if (/already registered|already been registered|user already exists/i.test(m)) return 'Este e-mail já tem cadastro. Use "Já tenho cadastro".';
+    if (/different from the old password/i.test(m)) return 'Essa já é a sua senha. Escolha outra.';
     if (/password/i.test(m) && /(least|short|weak)/i.test(m)) return 'A senha precisa ter pelo menos 6 caracteres.';
-    if (/rate limit|too many/i.test(m)) return 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.';
+    if (/rate limit|too many|security purposes/i.test(m)) return 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.';
     if (/fetch|network|failed to/i.test(m)) return 'Sem conexão com o servidor. Confira a internet e tente de novo.';
     return 'Não deu certo agora. Tente de novo em instantes.';
   }
@@ -21,8 +22,18 @@
 
   // ---------- modo real: Supabase ----------
   function criarOnline() {
+    // a biblioteca limpa o endereço ao ler o link do e-mail, por isso o erro é visto antes dela
+    const linkVencido = /[#&]error_code=otp_expired/.test(g.location.hash);
     const sb = g.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
     let perfilCache = null;
+    // o aviso de "senha nova" chega antes de o app.js carregar: fica guardado até ele perguntar
+    let recuperando = false, avisarRecuperacao = null;
+    sb.auth.onAuthStateChange(evento => {
+      if (evento !== 'PASSWORD_RECOVERY') return;
+      recuperando = true;
+      if (avisarRecuperacao) setTimeout(avisarRecuperacao, 0);
+    });
+    const enderecoDoSite = () => (g.location.protocol.indexOf('http') === 0 ? g.location.href.split('#')[0] : undefined);
 
     async function perfil(user) {
       if (perfilCache && perfilCache.id === user.id) return perfilCache.conta;
@@ -41,16 +52,16 @@
       modo: 'online',
       META,
       cliente: sb,
+      linkVencido,
       async sessao() {
         const { data } = await sb.auth.getSession();
         const user = data && data.session && data.session.user;
         return user ? perfil(user) : null;
       },
       async cadastrar({ nome, sobrenome, email, senha }) {
-        const volta = g.location.protocol.indexOf('http') === 0 ? g.location.href.split('#')[0] : undefined;
         const { data, error } = await sb.auth.signUp({
           email, password: senha,
-          options: { data: { nome, sobrenome }, emailRedirectTo: volta }
+          options: { data: { nome, sobrenome }, emailRedirectTo: enderecoDoSite() }
         });
         if (error) falha(error);
         // quando o Supabase devolve usuário sem identidades, o e-mail já existia
@@ -64,6 +75,19 @@
         const { data, error } = await sb.auth.signInWithPassword({ email, password: senha });
         if (error) falha(error);
         return perfil(data.user);
+      },
+      async esqueci(email) {
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: enderecoDoSite() });
+        if (error) falha(error);
+      },
+      async novaSenha(senha) {
+        const { error } = await sb.auth.updateUser({ password: senha });
+        if (error) falha(error);
+        recuperando = false;
+      },
+      aoRecuperar(fn) {
+        avisarRecuperacao = fn;
+        if (recuperando) fn();
       },
       async sair() {
         perfilCache = null;
@@ -136,6 +160,9 @@
         gravar(s);
         return publica(s.conta);
       },
+      async esqueci() { throw new Error('No modo demonstração não há envio de e-mail.'); },
+      async novaSenha() {},
+      aoRecuperar() { /* não há link de e-mail */ },
       async sair() { const s = ler(); s.logado = false; gravar(s); },
       async cartao() {
         const s = ler();
@@ -158,8 +185,8 @@
     return {
       modo: 'online', META,
       async sessao() { return null; },
-      cadastrar: semRede, entrar: semRede, registrarPedido: semRede, cartao: semRede,
-      async sair() {}, aoMudar() {}
+      cadastrar: semRede, entrar: semRede, registrarPedido: semRede, cartao: semRede, esqueci: semRede, novaSenha: semRede,
+      async sair() {}, aoMudar() {}, aoRecuperar() {}
     };
   }
 
