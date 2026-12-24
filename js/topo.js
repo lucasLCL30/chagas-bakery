@@ -41,7 +41,7 @@
     if (!cenas.length) return;
     const rede = navigator.connection || {}, quieto = g.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // internet fraca, economia de dados ou movimento reduzido: o vídeo vira a foto do cookie aberto
-    const soFoto = quieto || rede.saveData || /2g|3g/.test(rede.effectiveType || ''), auto = !quieto && !rede.saveData;
+    const soFoto = quieto || rede.saveData || /2g/.test(rede.effectiveType || ''), auto = !quieto && !rede.saveData;
     let atual = 0, pedido = 0, pausado = false, escondido = false, comCardapio = false;
     palco.classList.toggle('auto', auto);
 
