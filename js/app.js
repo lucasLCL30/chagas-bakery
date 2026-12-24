@@ -13,7 +13,6 @@
   // Em cada sabor dá para pôr:
   //   ifood: 25         -> preço no iFood; se for maior, aparece "R$ X a menos que no iFood"
   //   disponivel: false -> aparece "Esgotado" e não dá para pedir (é o "estoque")
-  //   destaque: true    -> vai para o topo só se a lista "abertura" de js/loja.js estiver vazia
   //   caixa: false      -> não entra na "Monte sua caixa"
   //   especial: true    -> selo "Edição especial" (Natal, Páscoa...)
   //   quantidade: 12    -> o cliente não consegue pedir mais do que isso
@@ -101,7 +100,7 @@
     const card = img.closest('.sabor, .enc');
     if (card) card.classList.remove('com-foto');
   }, true);
-  const DESTAQUES = AberturaReal.topo(L.abertura, SABORES);
+  Topo.cardapio(SABORES);
 
   // ===== Estado da sacola =====
   function dadosPadrao() {
@@ -205,10 +204,10 @@
     if (!s.ifood || s.ifood <= s.preco) return '';
     return `<span class="economia-ifood">${brl(s.ifood - s.preco)} a menos que no iFood</span>`;
   }
-  function controleCompra(id, rotulo) {
+  function controleCompra(id) {
     const q = qtdUnidade(id), s = porId[id];
     if (!temEstoque(id)) return '<span class="esgotado">Esgotado</span>';
-    if (!q) return `<button class="btn btn-principal btn-mais" type="button" data-add="${id}">${rotulo || 'Adicionar'}</button>`;
+    if (!q) return `<button class="btn btn-principal btn-mais" type="button" data-add="${id}">Adicionar</button>`;
     return `<span class="passo" role="group" aria-label="Quantidade de ${s.nome} na sacola">` +
       `<button type="button" data-menos="${id}" aria-label="Tirar um ${s.nome}">−</button>` +
       `<output>${q}</output>` +
@@ -223,7 +222,7 @@
   const MAIS_PEDIDOS = (L.maisPedidos || []).filter(id => porId[id]).slice(0, 6);
   function cardSabor(s) {
     return `
-      <li class="sabor${temEstoque(s.id) ? '' : ' sem-estoque'}${ehFoto(s.id) ? ' com-foto' : ''}">
+      <li id="sabor-${s.id}" class="sabor${temEstoque(s.id) ? '' : ' sem-estoque'}${ehFoto(s.id) ? ' com-foto' : ''}">
         ${seloDe(s)}
         <img src="${IMG[s.id]}" alt="Cookie ${s.nome}" width="440" height="440" loading="lazy">
         <h3>${s.nome}</h3>
@@ -245,7 +244,6 @@
 
   function renderCompras() {
     $$('.grade .compra').forEach(el => { el.innerHTML = controleCompra(el.dataset.sabor); });
-    $('.produto-compra .compra').innerHTML = controleCompra(heroSabor, 'Adicionar à sacola');
   }
 
   function renderContadores() {
@@ -325,164 +323,6 @@
       alvoEl.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 260 });
     };
   }
-
-  // ===== Abertura: o cookie de verdade que se abre =====
-  let heroSabor = DESTAQUES[0].id;
-  const hero = (function () {
-    const area = $('.palco-area'), cv = $('#cookie-aberto'), fundo = $('#toalhinha'), dica = $('.dica'), foto = $('.foto-partido');
-    const ctx = cv.getContext('2d');
-    const MARGEM = 0.085, ABRIR = 1900, FECHAR = 280;
-    const receitas = {};
-    (L.abertura || []).forEach(a => { receitas[a.id] = a; });
-    let id = null, folha = null, p = 0, raf = 0, px = 0, naTela = false, esperando = false, toque = null;
-    const suave = t => (t < 0.5 ? 2 * t * t : 1 - Math.pow(2 - 2 * t, 2) / 2);
-
-    function desenhar() {
-      ctx.clearRect(0, 0, px, px);
-      if (folha) folha.desenhar(ctx, px, MARGEM, p);
-    }
-    function medir() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const novo = Math.round(area.clientWidth * dpr);
-      if (!novo || novo === px) return;
-      px = novo;
-      cv.width = cv.height = px;
-      fundo.width = fundo.height = px;
-      const f = fundo.getContext('2d');
-      f.clearRect(0, 0, px, px);
-      f.drawImage(CookieArt.renderDoily(px), 0, 0);
-      desenhar();
-    }
-    function animar(para, dur, fim) {
-      cancelAnimationFrame(raf);
-      if (reduzido) { p = para; desenhar(); if (fim) fim(); return; }
-      const de = p, t0 = performance.now();
-      const quadro = agora => {
-        const t = Math.max(0, Math.min(1, (agora - t0) / dur));
-        p = de + (para - de) * suave(t);
-        desenhar();
-        if (t < 1) raf = requestAnimationFrame(quadro);
-        else if (fim) fim();
-      };
-      raf = requestAnimationFrame(quadro);
-    }
-    // abre quando o cookie está visível: no celular ele fica abaixo do texto
-    function abrir() {
-      p = reduzido ? 1 : 0;
-      desenhar();
-      if (reduzido) return;
-      if (naTela) animar(1, ABRIR); else esperando = true;
-    }
-    function apareceu(sim) {
-      naTela = sim;
-      if (sim && esperando) { esperando = false; animar(1, ABRIR); }
-    }
-
-    // arrastar para qualquer lado junta as metades e abre conforme o dedo anda
-    function seguir() {
-      if (!toque || !toque.andou) return;
-      p = reduzido ? toque.alvo : p + (toque.alvo - p) * 0.3;
-      desenhar();
-      raf = requestAnimationFrame(seguir);
-    }
-    cv.addEventListener('pointerdown', e => {
-      if (!folha || e.button > 0) return;
-      toque = { x: e.clientX, largura: cv.getBoundingClientRect().width, andou: false, alvo: 0 };
-      try { cv.setPointerCapture(e.pointerId); } catch (erro) { /* sem captura, segue igual */ }
-    });
-    cv.addEventListener('pointermove', e => {
-      if (!toque) return;
-      const dx = e.clientX - toque.x;
-      if (!toque.andou) {
-        if (Math.abs(dx) <= AberturaReal.FOLGA) return;
-        toque.andou = true;
-        esperando = false;
-        cancelAnimationFrame(raf);
-        cv.classList.add('arrastando');
-        dica.classList.add('sumiu');
-        raf = requestAnimationFrame(seguir);
-      }
-      toque.alvo = AberturaReal.pDaDistancia(dx, toque.largura);
-    });
-    function soltar(e) {
-      if (!toque) return;
-      const andou = toque.andou;
-      toque = null;
-      cv.classList.remove('arrastando');
-      if (andou) animar(1, 250 + (1 - p) * 1100);
-      // toque parado repete a abertura; rolar a página não conta
-      else if (e.type === 'pointerup' && !reduzido) animar(0, FECHAR, () => animar(1, ABRIR));
-    }
-    cv.addEventListener('pointerup', soltar);
-    cv.addEventListener('pointercancel', soltar);
-
-    if ('ResizeObserver' in window) new ResizeObserver(() => medir()).observe(area);
-    else window.addEventListener('resize', medir);
-    if ('IntersectionObserver' in window) new IntersectionObserver(v => apareceu(v[v.length - 1].intersectionRatio >= 0.5), { threshold: [0, 0.5] }).observe(area);
-    else naTela = true;
-    medir();
-    return {
-      // a foto do sabor aparece na hora; a abertura entra por cima quando a folha chega
-      mostrar(novo) {
-        if (novo === id) return;
-        id = novo;
-        if (folha) folha.soltar();
-        folha = null;
-        toque = null;
-        esperando = false;
-        cancelAnimationFrame(raf);
-        foto.src = IMG[novo];
-        area.classList.remove('pronta');
-        desenhar();
-        const receita = receitas[novo];
-        if (!receita) return;
-        AberturaReal.carregar(receita).then(f => {
-          if (id !== novo) { f.soltar(); return; }
-          folha = f;
-          area.classList.add('pronta');
-          if (!reduzido && cv.animate) cv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240 });
-          abrir();
-        }, () => { /* fica a foto do sabor */ });
-      },
-      retangulo() {
-        const r = foto.getBoundingClientRect();
-        return { left: r.left, top: r.top, width: r.width, height: r.height };
-      }
-    };
-  })();
-
-  function montarSeletor() {
-    $('.seletor').innerHTML = DESTAQUES.map(s =>
-      `<button type="button" role="radio" aria-checked="${s.id === heroSabor}" tabindex="${s.id === heroSabor ? 0 : -1}" aria-label="${s.nome}" data-ver="${s.id}"><img src="${IMG[s.id]}" alt=""></button>`
-    ).join('');
-  }
-  function mostrarSabor(id, focar) {
-    heroSabor = id;
-    const s = porId[id];
-    $('#hero-sabor').textContent = s.nome;
-    $('#hero-desc').textContent = s.desc;
-    $('#hero-preco').textContent = brl(s.preco);
-    $('#cookie-aberto').setAttribute('aria-label', `Cookie ${s.nome} partido ao meio, mostrando o recheio`);
-    $$('.seletor button').forEach(b => {
-      const sim = b.dataset.ver === id;
-      b.setAttribute('aria-checked', String(sim));
-      b.tabIndex = sim ? 0 : -1;
-      if (sim && focar) b.focus();
-    });
-    renderCompras();
-    hero.mostrar(id);
-  }
-  $('.seletor').addEventListener('keydown', e => {
-    const i = DESTAQUES.findIndex(s => s.id === heroSabor);
-    let j = -1;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % DESTAQUES.length;
-    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + DESTAQUES.length) % DESTAQUES.length;
-    if (e.key === 'Home') j = 0;
-    if (e.key === 'End') j = DESTAQUES.length - 1;
-    if (j < 0) return;
-    e.preventDefault();
-    mostrarSabor(DESTAQUES[j].id, true);
-  });
 
   // ===== Monte sua caixa =====
   let caixaTam = 6, caixa = [];
@@ -711,8 +551,7 @@
     if (ds.add) {
       const id = ds.add, primeiro = !qtdUnidade(id);
       let origem = null;
-      if (t.closest('.produto')) origem = hero.retangulo();
-      else if (t.closest('.sabor')) origem = t.closest('.sabor').querySelector('img').getBoundingClientRect();
+      if (t.closest('.sabor')) origem = t.closest('.sabor').querySelector('img').getBoundingClientRect();
       if (!cabe([id])) return;
       comFoco(() => mudarUnidade(id, 1));
       if (primeiro || origem) voar(IMG[id], origem);
@@ -724,8 +563,6 @@
       if (it && cabe(it.tipo === 'unidade' ? [it.sabor] : it.sabores)) comFoco(() => mudarItem(Number(ds.itemMais), 1));
     } else if (ds.itemMenos) {
       comFoco(() => mudarItem(Number(ds.itemMenos), -1));
-    } else if (ds.ver) {
-      mostrarSabor(ds.ver);
     } else if (ds.por) {
       if (caixa.length >= caixaTam) return;
       if (!cabe(caixa.concat(ds.por))) return;
@@ -990,14 +827,6 @@
       </li>`;
     }).join('');
   }
-  function montarBanner() {
-    const b = L.banner || {};
-    if (!b.ligado || !b.texto) return;
-    $('[data-banner-texto]').textContent = b.texto;
-    const a = $('[data-banner-link]');
-    if (b.link && b.botao) { a.href = b.link; a.textContent = b.botao; } else a.remove();
-    $('.faixa-sazonal').hidden = false;
-  }
   // sem links para os apps: a ideia é o cliente pedir direto pelo WhatsApp
   function montarCanais() {
     $('[data-ifood]').textContent = 'Também estamos no iFood e na 99Food.';
@@ -1014,17 +843,14 @@
   }
 
   // ===== Começo =====
-  montarBanner();
   montarEncomendas();
   montarCanais();
   montarInfo();
   $('[data-total-sabores]').textContent = SABORES.length;
-  montarSeletor();
   montarSabores();
   montarEscolha();
   montarProva();
   preencherForm();
-  mostrarSabor(heroSabor);
   renderTudo();
   renderCaixa();
   renderFid();

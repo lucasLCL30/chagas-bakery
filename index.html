@@ -9,13 +9,31 @@
 <meta name="theme-color" content="#FBE6EB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* A primeira foto da abertura muda a cada visita. São as fotos 1, 5 e 9 da lista "topo" do js/loja.js: se trocar lá, troque aqui.
+   Fica aqui em cima para a foto começar a baixar antes de tudo. */
+(function (primeiras, v) {
+  try { v = parseInt(localStorage.getItem('chagas-topo'), 10); } catch (e) { /* modo privado */ }
+  if (!(v >= 0)) v = Math.floor(Math.random() * 6);
+  window.VISITA = v;
+  try { localStorage.setItem('chagas-topo', (v + 1) % 600); } catch (e) { /* modo privado */ }
+  var l = document.createElement('link'), f = 'img/topo/' + primeiras[v % 3];
+  l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high';
+  l.imageSrcset = f + '-480.webp 480w, ' + f + '-640.webp 640w'; l.imageSizes = '(min-width: 900px) 58vw, 100vw';
+  document.head.appendChild(l);
+})(['sonhodevalsa', 'triplo', 'ovomaltine']);
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="icon" type="image/png" href="img/logo-mini.png">
 <link rel="stylesheet" href="css/style.css">
+<script src="js/loja.js"></script>
+<script src="js/topo.js"></script>
 </head>
 <body>
 <a class="pular" href="#sabores">Pular para os sabores</a>
 <div class="faixa-sazonal" hidden><p><span data-banner-texto></span> <a class="faixa-link" data-banner-link href="#encomendas"></a></p></div>
+<script>Topo.faixa();</script>
 
 <header class="topo">
   <div class="envoltorio">
@@ -43,39 +61,20 @@
 </header>
 
 <main id="inicio">
-  <section class="hero envoltorio" aria-labelledby="hero-titulo">
+  <section class="hero" aria-labelledby="hero-titulo">
     <div class="hero-texto">
       <h1 id="hero-titulo">Cookies recheados por inteiro, feitos em família desde 2017</h1>
       <p class="hero-local">Em Guarujá, SP. Entrega ou retirada.</p>
       <p class="hero-sub">Escolha os sabores, monte uma caixa e mande o pedido pelo WhatsApp.</p>
-      <div class="hero-acoes">
-        <a class="btn btn-principal" href="#caixa">Montar minha caixa</a>
-        <a class="btn btn-secundario" href="#sabores">Ver os sabores</a>
-      </div>
+      <a class="btn btn-principal" href="#caixa">Montar minha caixa</a>
     </div>
-
     <div class="palco">
-      <div class="palco-area">
-        <canvas id="toalhinha" aria-hidden="true"></canvas>
-        <img class="foto-partido" alt="">
-        <canvas id="cookie-aberto" role="img" aria-label="Cookie recheado partido ao meio, mostrando o recheio"></canvas>
-        <p class="dica" aria-hidden="true">Arraste o cookie para abrir</p>
-      </div>
-      <div class="produto">
-        <div class="seletor" role="radiogroup" aria-label="Escolha o sabor para ver por dentro"></div>
-        <div class="produto-info">
-          <div class="produto-titulo">
-            <h2 id="hero-sabor">Coffee Caramel</h2>
-            <span class="preco" id="hero-preco"></span>
-          </div>
-          <p id="hero-desc"></p>
-          <div class="produto-compra">
-            <span class="compra" data-zona="hero"></span>
-          </div>
-        </div>
-      </div>
+      <div class="trilho" role="group" aria-label="Escolher o cookie da abertura"></div>
+      <a class="nome" href="#sabores"><b></b><span>Ver este sabor</span></a>
+      <button class="pausa" type="button" aria-label="Pausar" aria-pressed="false"><i></i></button>
     </div>
   </section>
+  <script>Topo.abrir();</script>
 
   <section id="sabores" class="secao sabores" aria-labelledby="sabores-titulo">
     <div class="envoltorio">
@@ -243,7 +242,7 @@
 
   <section class="secao familia" aria-labelledby="familia-titulo">
     <div class="envoltorio familia-grade">
-      <img class="familia-selo" src="img/logo.png" alt="Logo da Chagas Bakery" width="320" height="320">
+      <img class="familia-selo" src="img/logo.png" alt="Logo da Chagas Bakery" width="320" height="320" loading="lazy">
       <div class="familia-texto">
         <h2 id="familia-titulo">Feito em família, em Guarujá</h2>
         <p>A Chagas Bakery assa cookies desde 2017. Os sabores mudam com as datas: tem edição de Páscoa, de Natal e novidade ao longo do ano. Veja mais sobre pelo nosso Instagram.</p>
@@ -334,13 +333,11 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
-<script src="js/loja.js"></script>
 <script src="js/ferias.js"></script>
 <script src="js/fidelidade.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script src="js/pix.js"></script>
 <script src="js/cookie-art.js"></script>
-<script src="js/abertura-real.js"></script>
 <!-- o catálogo lê a planilha (se houver) e depois carrega o js/app.js -->
 <script src="js/catalogo.js"></script>
 </body>

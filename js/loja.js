@@ -40,18 +40,32 @@ window.CHAGAS_LOJA = {
     milhocomcoco: 'img/fotos/milhocomcoco.jpg'
   },
 
-  // abertura: os cookies de verdade que abrem no topo, na ordem em que aparecem.
-  // Cada arquivo é uma folha de 30 quadros tirada do vídeo do sabor (ferramentas/extrair-abertura.js).
-  abertura: [
-    { id: 'redvelvet', arquivo: 'img/abertura/redvelvet.webp', quadros: 30, colunas: 6 },
-    { id: 'ninhonutella', arquivo: 'img/abertura/ninhonutella.webp', quadros: 30, colunas: 6 },
-    { id: 'kinder', arquivo: 'img/abertura/kinder.webp', quadros: 30, colunas: 6 },
-    { id: 'triplo', arquivo: 'img/abertura/triplo.webp', quadros: 30, colunas: 6 },
-    { id: 'nutella', arquivo: 'img/abertura/nutella.webp', quadros: 30, colunas: 6 },
-    { id: 'sonhodevalsa', arquivo: 'img/abertura/sonhodevalsa.webp', quadros: 30, colunas: 6 },
-    { id: 'camafeu', arquivo: 'img/abertura/camafeu.webp', quadros: 30, colunas: 6 },
-    { id: 'chocolatissimo', arquivo: 'img/abertura/chocolatissimo.webp', quadros: 30, colunas: 6 },
-    { id: 'prestigio', arquivo: 'img/abertura/prestigio.webp', quadros: 30, colunas: 6 }
+  // topo: as fotos e os vídeos da abertura. Cada visita mostra 4 fotos e 4 vídeos; a próxima pega os seguintes da lista.
+  // Tem "video" (duração em segundos) = vídeo; não tem = foto. Os arquivos ficam em img/topo/ com o nome do id.
+  // As fotos 1, 5 e 9 são as que abrem a página: se trocar, mude também no começo do index.html.
+  // Sabor que sair do cardápio ou esgotar no painel some daqui sozinho.
+  topo: [
+    { id: 'sonhodevalsa', nome: 'Sonho de Valsa', alt: 'Cookie Sonho de Valsa aberto, com o creme esticando entre as duas metades' },
+    { id: 'biscoff', nome: 'Biscoff', alt: 'Cookie com creme de Biscoff por cima e o biscoito' },
+    { id: 'limao', nome: 'Limão', alt: 'Cookies de limão empilhados, com recheio cremoso escorrendo' },
+    { id: 'coffee', nome: 'Coffee & Caramel', alt: 'Metade de um cookie Coffee & Caramel, com caramelo escorrendo' },
+    { id: 'triplo', nome: 'Triplo Chocolate', alt: 'Cookie Triplo Chocolate aberto, com massa escura e recheio branco cremoso' },
+    { id: 'castanha', nome: 'Castanha de Caju', alt: 'Cookie Castanha de Caju aberto, com recheio cremoso e pedaços de castanha' },
+    { id: 'nyc', nome: 'NYC (New York City)', alt: 'Metades de cookie NYC empilhadas, com noz-pecã e gotas de chocolate' },
+    { id: 'duo', nome: 'Duo', alt: 'Cookie Duo aberto, com recheio de chocolate e de chocolate branco' },
+    { id: 'ovomaltine', nome: 'Ovomaltine', alt: 'Cookie Ovomaltine aberto, com recheio cremoso brilhando' },
+    { id: 'ourobranco', nome: 'Ouro Branco', alt: 'Cookie Ouro Branco aberto, com o bombom partido e recheio cremoso' },
+    { id: 'nutellacrocante', nome: 'Nutella Crocante', alt: 'Cookie Nutella Crocante inteiro, com Nutella e pedaços crocantes por cima' },
+    { id: 'smore', nome: 'S’more', alt: 'Cookie S’more aberto, com o marshmallow esticando' },
+
+    { id: 'redvelvet', nome: 'Red Velvet', video: 3.2, alt: 'Cookie Red Velvet sendo aberto, com recheio branco cremoso' },
+    { id: 'kinder', nome: 'Kinder', video: 2.9, alt: 'Cookie Kinder sendo aberto, com recheio de chocolate escorrendo' },
+    { id: 'americano', nome: 'Americano', video: 3.2, alt: 'Cookie Americano sendo aberto, com chocolate derretido' },
+    { id: 'ninhonutella', nome: 'Ninho com Nutella', video: 3, alt: 'Cookie Ninho com Nutella sendo aberto, com Nutella e brigadeiro de Ninho' },
+    { id: 'nutella', nome: 'Nutella', video: 3, alt: 'Cookie de Nutella sendo aberto, com o creme esticando entre as duas metades' },
+    { id: 'camafeu', nome: 'Camafeu', video: 2.8, alt: 'Cookie Camafeu sendo aberto, com recheio de noz-pecã' },
+    { id: 'pistache', nome: 'Pistache', video: 3, alt: 'Cookie de Pistache sendo aberto, com o recheio esticando' },
+    { id: 'chocolatissimo', nome: 'Chocolatíssimo', video: 3, alt: 'Cookie Chocolatíssimo sendo aberto, com ganache brilhando' }
   ],
 
   // ===== 2. MAIS PEDIDOS E SELOS =====
